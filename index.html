@@ -7,117 +7,191 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root{
-    --bg:#EFEFF4; --card:#FFFFFF; --card2:#F7F8FA; --text:#14161A; --hint:#6B7280; --muted:#8A94A3;
-    --line:#ECEFF3; --accent:#3390EC; --accent-ink:#FFFFFF; --accent-soft:#E3F0FD;
-    --chip:#FFFFFF; --seg:#E4E6EB; --input:#F1F3F6; --input-line:#E2E6EC;
-    --ok:#1C8A3D; --ok-bg:#E7F8EC; --warn:#B45309; --warn-bg:#FEF3C7; --orange:#FF9500; --okc:#34C759;
-    --tabbar:rgba(249,249,251,.96); --tabline:#E3E5E9; --tab-off:#8A94A3;
-    --hero-a:#16344F; --hero-b:#0C1B2C; --shadow:0 1px 0 rgba(16,24,40,.04);
+    --bg:#eef1f8; --text:#101828; --hint:#5b6b82; --muted:#8896ab; --line:rgba(16,24,40,.08);
+    --card:rgba(255,255,255,.72); --card-solid:#ffffff; --card2:rgba(255,255,255,.5);
+    --glass-line:rgba(255,255,255,.8); --glass-shadow:0 10px 26px -14px rgba(23,43,77,.32), inset 0 1px 0 rgba(255,255,255,.85);
+    --accent:#1b6dff; --accent2:#57c8ff; --accent-ink:#fff; --accent-soft:rgba(27,109,255,.12);
+    --input:rgba(255,255,255,.66); --input-line:rgba(16,24,40,.1); --seg:rgba(16,24,40,.07);
+    --ok:#15803d; --ok-bg:rgba(34,197,94,.15); --warn:#b45309; --warn-bg:rgba(251,191,36,.2);
+    --red:#dc2626; --red-bg:rgba(239,68,68,.12); --orange:#f59e0b; --okc:#22c55e;
+    --hero-a:rgba(87,200,255,.2); --hero-b:rgba(124,92,255,.09);
+    --ring-trk:rgba(16,24,40,.1);
+    --tabbar:rgba(255,255,255,.74); --tabline:rgba(255,255,255,.85); --tab-off:#5b6b82; --tabon-a:rgba(27,109,255,.14); --tabon-b:rgba(87,200,255,.2); --tabon-ink:#0b4ea8;
+    --blob1:#7fd0ff; --blob2:#b3a2ff; --blob3:#8ee9c0; --blob-op:.55;
+    --toast:rgba(15,23,42,.92);
   }
   [data-scheme="dark"]{
-    --bg:#0E1621; --card:#17212B; --card2:#1C2938; --text:#F2F5F9; --hint:#90A4BA; --muted:#71869C;
-    --line:#22303F; --accent:#57C8FF; --accent-ink:#04202E; --accent-soft:#123246;
-    --chip:#17212B; --seg:#0B121B; --input:#1C2938; --input-line:#27384B;
-    --ok:#7DE2A6; --ok-bg:#123A2A; --warn:#F5C04E; --warn-bg:#3A2E12; --orange:#FFB340; --okc:#5BD98A;
-    --tabbar:rgba(15,22,32,.96); --tabline:#1E2B3A; --tab-off:#7F93A8;
-    --hero-a:#173A57; --hero-b:#0D2033; --shadow:none;
+    --bg:#070b18; --text:#eef2ff; --hint:#93a4c4; --muted:#6f81a3; --line:rgba(255,255,255,.08);
+    --card:rgba(255,255,255,.07); --card-solid:#131c33; --card2:rgba(255,255,255,.05);
+    --glass-line:rgba(255,255,255,.13); --glass-shadow:0 14px 30px -16px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16);
+    --accent:#57c8ff; --accent2:#7c5cff; --accent-ink:#04202e; --accent-soft:rgba(87,200,255,.15);
+    --input:rgba(255,255,255,.06); --input-line:rgba(255,255,255,.12); --seg:rgba(255,255,255,.08);
+    --ok:#7bf0b6; --ok-bg:rgba(52,211,153,.16); --warn:#fcd34d; --warn-bg:rgba(251,191,36,.16);
+    --red:#fca5a5; --red-bg:rgba(248,113,113,.17); --orange:#ffb340; --okc:#5bd98a;
+    --hero-a:rgba(87,200,255,.17); --hero-b:rgba(124,92,255,.11);
+    --ring-trk:rgba(255,255,255,.13);
+    --tabbar:rgba(18,26,48,.64); --tabline:rgba(255,255,255,.14); --tab-off:#8ea3c8; --tabon-a:rgba(87,200,255,.28); --tabon-b:rgba(124,92,255,.24); --tabon-ink:#bdeaff;
+    --blob1:#2a6cff; --blob2:#8b5cf6; --blob3:#12b5c9; --blob-op:.42;
+    --toast:rgba(15,20,30,.92);
+  }
+  @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))){
+    :root{ --card:rgba(255,255,255,.93); --tabbar:rgba(250,251,253,.98); }
+    [data-scheme="dark"]{ --card:#141e33; --tabbar:rgba(15,22,40,.98); }
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0; padding:0;}
   body{
     background:var(--bg); color:var(--text);
-    font-family:'Segoe UI Variable','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,system-ui,Arial,sans-serif;
+    font-family:'Inter','Manrope','Segoe UI Variable','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,system-ui,Arial,sans-serif;
     font-size:15px; line-height:1.35;
-    padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));
-    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
   }
-  .app{max-width:600px; margin:0 auto; padding:calc(10px + env(safe-area-inset-top,0px)) 16px 4px;}
+  .bg{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
+  .bg i{position:absolute; border-radius:50%; filter:blur(56px); opacity:var(--blob-op);}
+  .bg .b1{width:320px; height:320px; left:-110px; top:-90px; background:var(--blob1);}
+  .bg .b2{width:280px; height:280px; right:-110px; top:170px; background:var(--blob2);}
+  .bg .b3{width:300px; height:300px; left:15%; bottom:-150px; background:var(--blob3);}
+  .app{position:relative; z-index:2; max-width:600px; margin:0 auto; padding:calc(10px + env(safe-area-inset-top,0px)) 16px 4px;}
   .head{display:flex; align-items:center; gap:10px; padding:2px 2px 12px;}
-  .head .eyebrow{font-size:10.5px; font-weight:700; letter-spacing:1.1px; color:var(--accent); text-transform:uppercase;}
-  .head h1{margin:1px 0 0; font-size:27px; font-weight:800; letter-spacing:-.4px;}
+  .head .eyebrow{font-size:10.5px; font-weight:800; letter-spacing:1.1px; color:var(--accent); text-transform:uppercase;}
+  .head h1{margin:1px 0 0; font-size:27px; font-weight:800; letter-spacing:-.5px;}
   .head .ava{margin-left:auto;}
   .ava{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:13px; color:#fff;
-       background:linear-gradient(135deg,#57C8FF,#2F7CF6); flex:0 0 34px;}
+       background:linear-gradient(135deg,#57C8FF,#2F7CF6); flex:0 0 34px; box-shadow:0 0 0 3px rgba(87,200,255,.22);}
   .ava.big{width:46px; height:46px; font-size:18px; flex-basis:46px;}
 
   .pane{display:none;}
-  .pane.on{display:block; animation:fade .18s ease;}
-  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
-  @media (prefers-reduced-motion: reduce){ .pane.on{animation:none;} }
+  .pane.on{display:block; animation:fade .2s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(5px);} to{opacity:1; transform:none;}}
+  @media (prefers-reduced-motion: reduce){ .pane.on{animation:none;} *{transition:none !important;} }
 
-  .card{background:var(--card); border-radius:16px; padding:14px 16px; box-shadow:var(--shadow); margin-bottom:10px;}
-  .hero{background:linear-gradient(140deg,var(--hero-a) 0%,var(--hero-b) 65%); color:#fff; border-radius:20px;
-        padding:15px 18px 14px; margin-bottom:12px; position:relative; overflow:hidden;}
-  .hero:after{content:""; position:absolute; right:-40px; top:-55px; width:170px; height:170px; border-radius:50%;
-              background:radial-gradient(circle,rgba(87,200,255,.32),rgba(87,200,255,0) 70%);}
-  .hero-l{font-size:10.5px; letter-spacing:.9px; text-transform:uppercase; color:#8FD0F5; font-weight:700;}
-  .hero-big{font-size:38px; font-weight:800; letter-spacing:-1px; margin:1px 0 0; line-height:1.05;}
-  .hero-big small{font-size:14.5px; font-weight:600; color:#BBD8EE; letter-spacing:0;}
-  .bar{height:7px; border-radius:6px; background:rgba(255,255,255,.15); margin:11px 0 8px; overflow:hidden;}
-  .bar i{display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#57C8FF,#7BE3A1); transition:width .4s ease;}
-  .hero-m{display:flex; justify-content:space-between; gap:8px; font-size:11.5px; color:#CFE3F5;}
-  .hero-m b{color:#fff;}
-  .tiles{display:flex; gap:9px; margin-bottom:2px;}
-  .tile{flex:1; background:var(--card); border-radius:16px; padding:11px 12px; box-shadow:var(--shadow); min-width:0;}
-  .tile .n{font-size:22px; font-weight:800; letter-spacing:-.5px; white-space:nowrap;}
-  .tile .t{font-size:11px; color:var(--hint); margin-top:1px; display:flex; align-items:center; gap:5px;}
-  .dot{width:7px; height:7px; border-radius:50%; display:inline-block; flex:0 0 7px;}
-  .sec{font-size:10.5px; font-weight:700; letter-spacing:.9px; text-transform:uppercase; color:var(--hint); margin:14px 6px 6px;}
-  .group{background:var(--card); border-radius:16px; overflow:hidden; box-shadow:var(--shadow);}
+  /* стеклянные поверхности */
+  .card,.hero,.kpi,.group,.hintcard,.search,.msg,.sheet,.tabbar{ -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%); }
+  .card{background:var(--card); border:1px solid var(--glass-line); border-radius:20px; padding:14px 16px; box-shadow:var(--glass-shadow); margin-bottom:10px;}
+  .hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 60%,transparent), var(--card); border:1px solid var(--glass-line); border-radius:24px;
+        padding:14px 15px 13px; margin-bottom:11px; box-shadow:var(--glass-shadow); position:relative; overflow:hidden;}
+  .hero.today{display:flex; align-items:center; gap:13px;}
+  .htl{font-size:9.5px; font-weight:800; letter-spacing:1.05px; text-transform:uppercase; color:var(--accent);}
+  .htt{font-size:14.5px; font-weight:800; margin-top:3px; line-height:1.22; letter-spacing:-.2px;}
+  .hts{font-size:11px; color:var(--hint); margin-top:3px; line-height:1.35;}
+  .hpill{display:inline-flex; align-items:center; gap:4px; margin-top:7px; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800; background:var(--ok-bg); color:var(--ok); max-width:100%;}
+  .hpill.warn{background:var(--warn-bg); color:var(--warn);}
+  .big{font-size:31px; font-weight:800; letter-spacing:-1px; line-height:1.1; margin-top:3px; font-variant-numeric:tabular-nums;}
+  .ring{position:relative; width:78px; height:78px; flex:0 0 78px;}
+  .ring svg{width:78px; height:78px; transform:rotate(-90deg); display:block;}
+  .trk{fill:none; stroke:var(--ring-trk); stroke-width:7;}
+  .rbar{fill:none; stroke:url(#ringGr); stroke-width:7; stroke-linecap:round; transition:stroke-dashoffset .6s cubic-bezier(.3,.8,.3,1); filter:drop-shadow(0 0 5px rgba(87,200,255,.45));}
+  .ring .mid{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;}
+  .ring .mid b{font-size:21px; font-weight:800; letter-spacing:-.5px; font-variant-numeric:tabular-nums;}
+  .ring .mid span{font-size:9.5px; opacity:.6; font-weight:700; margin-top:2px;}
+
+  .kpis{display:flex; gap:8px; margin-bottom:2px;}
+  .kpis.wrap{flex-wrap:wrap; margin-bottom:4px;}
+  .kpis.wrap .kpi{flex:1 1 44%;}
+  .kpi{flex:1; background:var(--card); border:1px solid var(--glass-line); border-radius:18px; padding:10px 11px; box-shadow:var(--glass-shadow); min-width:0;}
+  .kpi .n{font-size:19px; font-weight:800; letter-spacing:-.4px; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .kpi .t{font-size:10.5px; color:var(--hint); margin-top:2px; font-weight:600;}
+  .sec{font-size:10px; font-weight:800; letter-spacing:1.05px; text-transform:uppercase; color:var(--hint); margin:13px 6px 6px;}
+  .sec.rowsec{display:flex; align-items:center; justify-content:space-between; margin-right:6px;}
+  .addbtn{background:var(--accent-soft); color:var(--accent); border:0; font:inherit; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:999px; cursor:pointer; flex:0 0 auto;}
+  .group{background:var(--card); border:1px solid var(--glass-line); border-radius:20px; overflow:hidden; box-shadow:var(--glass-shadow);}
   .r{display:flex; align-items:center; gap:11px; padding:10px 13px; border-bottom:1px solid var(--line); cursor:pointer;}
   .r:last-child{border-bottom:0;}
   .r:active{background:var(--card2);}
-  .ic{width:30px; height:30px; border-radius:9px; display:grid; place-items:center; flex:0 0 30px;}
+  .ic{width:32px; height:32px; border-radius:11px; display:grid; place-items:center; flex:0 0 32px;}
   .ic svg{width:16px; height:16px;}
   .r .tx{min-width:0; flex:1;}
-  .r .tt{font-size:14.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .r .tt{font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .tt.f{display:flex; align-items:center; gap:6px;}
+  .ttx{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .r .st{font-size:11.5px; color:var(--hint); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .r .val{margin-left:auto; font-size:12.5px; color:var(--hint); font-weight:600; white-space:nowrap;}
-  .chev{color:var(--muted); font-size:18px; line-height:1; margin-left:2px;}
-  .hintcard{background:var(--card); border-radius:16px; padding:12px 14px; font-size:12.5px; color:var(--hint); line-height:1.45; margin-top:10px;}
+  .chev{color:var(--muted); font-size:18px; line-height:1; margin-left:2px; flex:0 0 auto;}
+  .hintcard{background:var(--card); border:1px solid var(--glass-line); border-radius:18px; padding:12px 14px; font-size:12.5px; color:var(--hint); line-height:1.45; margin-top:10px; box-shadow:var(--glass-shadow);}
   .hintcard b{color:var(--text);}
   .funrow{display:flex; align-items:center; gap:9px; padding:8px 13px; border-bottom:1px solid var(--line); font-size:13px;}
   .funrow:last-child{border-bottom:0;}
   .funrow .fn{flex:0 0 150px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .funbar{flex:1; height:6px; border-radius:4px; background:var(--seg); overflow:hidden;}
-  .funbar i{display:block; height:100%; background:var(--accent); border-radius:4px;}
+  .funbar i{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:4px;}
   .funrow .fv{flex:0 0 24px; text-align:right; font-weight:700; font-variant-numeric:tabular-nums;}
 
-  .search{display:flex; align-items:center; gap:8px; background:var(--input); border:1px solid var(--input-line); border-radius:12px;
-          padding:9px 12px; margin-bottom:10px;}
+  .backrow{margin:0 0 8px;}
+  .backlink{background:none; border:0; color:var(--accent); font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; padding:4px 2px;}
+
+  .search{display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--input-line); border-radius:14px; padding:9px 12px; margin-bottom:10px;}
   .search svg{width:16px; height:16px; flex:0 0 16px; color:var(--hint);}
   .search input{flex:1; border:0; background:transparent; outline:none; font:inherit; color:var(--text); min-width:0;}
   .search input::placeholder{color:var(--hint);}
   .chips{display:flex; gap:7px; overflow-x:auto; padding:1px 1px 3px; margin-bottom:8px; scrollbar-width:none;}
   .chips::-webkit-scrollbar{display:none;}
-  .chip{flex:0 0 auto; padding:6px 12px; border-radius:18px; background:var(--chip); border:1px solid var(--line); font-size:12.5px;
-        font-weight:600; color:var(--text); cursor:pointer; white-space:nowrap;}
-  .chip.on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink);}
+  .chip{flex:0 0 auto; padding:6px 12px; border-radius:18px; background:var(--card); border:1px solid var(--glass-line); font-size:12.5px; font-weight:700; color:var(--text); cursor:pointer; white-space:nowrap;}
+  .chip.sm{padding:4px 9px; font-size:11px; font-weight:700;}
+  .chip.on{background:linear-gradient(135deg,#2f8bff,#57c8ff); border-color:transparent; color:#fff;}
   .cnt{font-size:11.5px; color:var(--hint); margin:0 4px 8px;}
-  .co{display:flex; align-items:center; gap:11px; background:var(--card); border-radius:15px; padding:10px 12px; margin-bottom:8px; cursor:pointer; box-shadow:var(--shadow);}
+  .co{display:flex; align-items:center; gap:11px; background:var(--card); border:1px solid var(--glass-line); border-radius:18px; padding:10px 12px; margin-bottom:8px; cursor:pointer; box-shadow:var(--glass-shadow);}
   .co:active{background:var(--card2);}
-  .co .av{width:42px; height:42px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:800; font-size:16px; flex:0 0 42px;}
+  .av{width:42px; height:42px; border-radius:14px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:16px; flex:0 0 42px;}
   .co .bd{min-width:0; flex:1;}
   .co .nm{font-size:14.5px; font-weight:700; display:flex; align-items:center; gap:6px;}
   .co .nm span.name{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .co .ln{font-size:11.5px; color:var(--hint); margin-top:2px; line-height:1.3; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:anywhere;}
-  .badge{display:inline-flex; align-items:center; font-size:10px; font-weight:700; padding:2px 7px; border-radius:9px; white-space:nowrap; flex:0 0 auto;}
+  .badge{display:inline-flex; align-items:center; font-size:10px; font-weight:800; padding:2px 7px; border-radius:9px; white-space:nowrap; flex:0 0 auto;}
   .badge.ok{background:var(--ok-bg); color:var(--ok);}
   .badge.gray{background:var(--seg); color:var(--hint);}
-  .empty{text-align:center; color:var(--hint); padding:28px 12px; font-size:13px;}
+  .badge.red{background:var(--red-bg); color:var(--red);}
+  .badge.amber{background:var(--warn-bg); color:var(--warn);}
+  .badge.blue{background:var(--accent-soft); color:var(--accent);}
+  .empty{text-align:center; color:var(--hint); padding:28px 12px; font-size:13px; line-height:1.45;}
   .empty button{margin-top:10px;}
+
+  /* карточки заявок и платежей */
+  .rc,.pay{background:var(--card); border:1px solid var(--glass-line); border-radius:20px; padding:11px 12px; margin-bottom:9px; box-shadow:var(--glass-shadow);}
+  .rc-top,.pay .top{display:flex; align-items:center; gap:10px;}
+  .sq{width:38px; height:38px; border-radius:12px; flex:0 0 38px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:15px;}
+  .rc .nm,.pay .nm{display:flex; align-items:center; gap:6px; font-size:14px; font-weight:800;}
+  .rc .ln{font-size:11.5px; color:var(--hint); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .rc .info{display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--hint); margin-top:8px; padding-top:8px; border-top:1px solid var(--line);}
+  .rc .info b{color:var(--text);}
+  .rc-date{font-size:10.5px; color:var(--muted); margin-top:7px;}
+  .acts{display:flex; gap:6px; margin-top:8px;}
+  .act{flex:1; min-width:0; height:34px; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:5px; font-size:11.5px; font-weight:800; border:0; cursor:pointer; font-family:inherit; text-decoration:none; white-space:nowrap; padding:0 4px;}
+  .act svg{width:13px; height:13px; flex:0 0 13px;}
+  .a-call{background:linear-gradient(135deg,#1b6dff,#38bdf8); color:#fff;}
+  .a-wa{background:#25d366; color:#fff;}
+  .a-ghost{background:var(--seg); color:var(--text);}
+  .a-ok{background:linear-gradient(135deg,#16a34a,#34d399); color:#fff;}
+  .act:active{transform:scale(.97);}
+  .stchips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .stchips .chip{padding:5px 10px; font-size:11.5px;}
+  .stchips .chip.on{background:linear-gradient(135deg,#16a34a,#34d399); color:#fff;}
+  .pay .amt{margin-left:auto; font-weight:800; font-size:13.5px; font-variant-numeric:tabular-nums; white-space:nowrap; flex:0 0 auto;}
+  .pay .due{font-size:11px; color:var(--hint); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pay .due.amber{color:var(--warn);}
+  .pcom{font-size:11.5px; color:var(--hint); margin-top:6px;}
+  .row2{display:flex; gap:6px; margin-top:9px;}
+  .pill-btn{flex:1; height:33px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:800; border:0; cursor:pointer; font-family:inherit; padding:0 6px;}
+  .p-acc{background:linear-gradient(135deg,#1b6dff,#38bdf8); color:#fff;}
+  .p-sec{background:var(--seg); color:var(--text);}
+
+  /* шпаргалка */
+  .cc{padding:12px 14px;}
+  .cc-h{display:flex; align-items:flex-start; gap:8px; margin-bottom:6px;}
+  .cc-t{flex:1; min-width:0; font-size:13.5px; font-weight:800; line-height:1.25;}
+  .cc-btn{flex:0 0 auto; background:var(--accent-soft); color:var(--accent); border:0; font:inherit; font-size:11px; font-weight:800; padding:5px 10px; border-radius:999px; cursor:pointer;}
+  .cc-x{font-size:12.5px; line-height:1.5; white-space:pre-wrap; color:var(--text); overflow-wrap:anywhere;}
 
   .select{width:100%; appearance:none; -webkit-appearance:none; background:var(--input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A94A3' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;
           border:1px solid var(--input-line); border-radius:12px; padding:11px 34px 11px 13px; font:inherit; font-weight:600; color:var(--text); margin-bottom:10px;}
-  .seg{display:flex; background:var(--seg); border-radius:11px; padding:3px; margin:2px 0 12px; font-size:13px; font-weight:600;}
-  .seg b{flex:1; text-align:center; padding:7px 0; border-radius:9px; color:var(--hint); cursor:pointer;}
-  .seg b.on{background:var(--card); color:var(--text); box-shadow:0 1px 2px rgba(0,0,0,.12);}
-  .msg{background:var(--card); border-radius:16px; padding:14px 15px; font-size:13.5px; line-height:1.5; white-space:pre-wrap; box-shadow:var(--shadow); overflow-wrap:anywhere;}
+  .seg{display:flex; background:var(--seg); border-radius:12px; padding:3px; margin:2px 0 12px; font-size:13px; font-weight:700;}
+  .seg b{flex:1; text-align:center; padding:7px 0; border-radius:9px; color:var(--hint); cursor:pointer; transition:background .15s;}
+  .seg b.on{background:var(--card-solid); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.14);}
+  .msg{background:var(--card); border:1px solid var(--glass-line); border-radius:18px; padding:14px 15px; font-size:13.5px; line-height:1.5; white-space:pre-wrap; box-shadow:var(--glass-shadow); overflow-wrap:anywhere;}
   .btns{display:flex; gap:9px; margin-top:10px;}
-  .btn{border:0; font:inherit; cursor:pointer; text-align:center; padding:12px 8px; border-radius:13px; font-size:13.5px; font-weight:700; flex:1;}
+  .btn{border:0; font:inherit; cursor:pointer; text-align:center; padding:12px 8px; border-radius:14px; font-size:13.5px; font-weight:800; flex:1; text-decoration:none;}
   .btn:active{transform:scale(.985);}
-  .btn.acc{background:var(--accent); color:var(--accent-ink);}
-  .btn.sec{background:var(--card); color:var(--text); border:1px solid var(--line);}
+  .btn.acc{background:linear-gradient(135deg,#1b6dff,#38bdf8); color:#fff;}
+  .btn.sec{background:var(--card); color:var(--text); border:1px solid var(--glass-line);}
   .btn.ghost{background:var(--seg); color:var(--text);}
   .btn.wide{width:100%; flex:none; margin-top:6px;}
   .btn[disabled]{opacity:.5;}
@@ -128,61 +202,65 @@
   .kv b{color:var(--text);}
   .muted{color:var(--hint);}
   .small{font-size:11.5px;}
-  .foot{text-align:center; color:var(--hint); font-size:11px; margin:14px 0 4px;}
-  .linkbtn{display:block; width:100%; background:none; border:0; color:var(--accent); font:inherit; font-weight:600; font-size:13px; padding:12px 0 2px; cursor:pointer; text-align:center;}
+  .foot{text-align:center; color:var(--hint); font-size:11px; margin:14px 0 4px; line-height:1.5;}
+  .linkbtn{display:block; width:100%; background:none; border:0; color:var(--accent); font:inherit; font-weight:700; font-size:13px; padding:12px 0 2px; cursor:pointer; text-align:center;}
 
-  /* tabbar */
-  .tabbar{position:fixed; left:0; right:0; bottom:0; z-index:30; display:flex; justify-content:center;
-          background:var(--tabbar); border-top:1px solid var(--tabline); padding:6px 6px calc(4px + env(safe-area-inset-bottom,0px));
-          -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);}
-  .tabbar .in{display:flex; width:100%; max-width:600px;}
-  .tab{flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px; font-weight:600;
-       color:var(--tab-off); background:none; border:0; padding:3px 0; cursor:pointer; font-family:inherit;}
-  .tab svg{width:22px; height:22px;}
-  .tab.on{color:var(--accent);}
+  /* плавающий стеклянный таб-бар: 5 вкладок */
+  .tabbar{position:fixed; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom,0px)); z-index:30; max-width:580px; margin:0 auto;
+          display:flex; align-items:center; gap:1px; padding:4px; border-radius:24px; background:var(--tabbar); border:1px solid var(--tabline);
+          -webkit-backdrop-filter:blur(22px) saturate(160%); backdrop-filter:blur(22px) saturate(160%);
+          box-shadow:0 18px 34px -14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);}
+  .tab{position:relative; flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:9.5px; font-weight:700; letter-spacing:-.1px;
+       color:var(--tab-off); background:none; border:0; padding:6px 0 5px; border-radius:19px; cursor:pointer; font-family:inherit; opacity:.8; transition:background .2s, opacity .2s;}
+  .tab svg{width:20px; height:20px;}
+  .tab.on{opacity:1; color:var(--tabon-ink); background:linear-gradient(135deg,var(--tabon-a),var(--tabon-b)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);}
+  .bdg{position:absolute; top:1px; left:50%; margin-left:4px; min-width:15px; height:15px; padding:0 4px; border-radius:999px; background:#ff5a6e; color:#fff;
+       font-size:9px; font-weight:800; font-style:normal; display:grid; place-items:center; box-shadow:0 0 0 2px var(--bg);}
 
   /* sheets */
   .sheet-bg{position:fixed; inset:0; z-index:50; background:rgba(8,12,20,.45); display:none; align-items:flex-end; justify-content:center;}
   .sheet-bg.on{display:flex;}
-  .sheet{width:100%; max-width:600px; max-height:88vh; overflow-y:auto; background:var(--bg); border-radius:22px 22px 0 0;
+  .sheet{width:100%; max-width:600px; max-height:88vh; overflow-y:auto; background:var(--bg); border-radius:24px 24px 0 0; border-top:1px solid var(--glass-line);
          padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px)); animation:up .22s ease;}
   @keyframes up{from{transform:translateY(30px); opacity:.6;} to{transform:none; opacity:1;}}
   .sheet-head{display:flex; align-items:center; gap:11px; margin-bottom:12px;}
   .sheet-head .x{margin-left:auto; width:30px; height:30px; border-radius:50%; border:0; background:var(--seg); color:var(--hint); font-size:14px; cursor:pointer; flex:0 0 30px;}
   .sh-t{font-size:19px; font-weight:800; letter-spacing:-.3px;}
   .sh-s{font-size:12px; color:var(--hint); margin-top:1px;}
-  .phone-l{font-size:13px; font-weight:600;}
+  .phone-l{font-size:13.5px; font-weight:700;}
   .a-row{display:flex; gap:8px; margin:8px 0 2px;}
-  .a-row a, .a-row button{flex:1; text-decoration:none; text-align:center; padding:10px 6px; border-radius:12px; font-size:13px; font-weight:700; border:0; cursor:pointer; font-family:inherit;}
-  .a-acc{background:var(--accent); color:var(--accent-ink);}
-  .a-sec{background:var(--card); color:var(--text); border:1px solid var(--line);}
+  .a-row a, .a-row button{flex:1; text-decoration:none; text-align:center; padding:10px 6px; border-radius:12px; font-size:13px; font-weight:800; border:0; cursor:pointer; font-family:inherit;}
+  .a-acc{background:linear-gradient(135deg,#1b6dff,#38bdf8); color:#fff;}
+  .a-sec{background:var(--seg); color:var(--text);}
   .a-wa{background:#25D366; color:#fff;}
-  .a-map{background:var(--card); color:var(--accent); border:1px solid var(--line);}
-  .stchips{display:flex; flex-wrap:wrap; gap:6px;}
-  .stchips .chip{padding:5px 10px; font-size:12px;}
-  .form label{display:block; font-size:11.5px; font-weight:700; color:var(--hint); margin:10px 2px 4px;}
-  .form input, .form textarea{width:100%; border:1px solid var(--input-line); background:var(--input); color:var(--text); border-radius:12px;
+  .a-map{background:var(--card); color:var(--accent); border:1px solid var(--glass-line);}
+  .form label{display:block; font-size:11.5px; font-weight:800; color:var(--hint); margin:10px 2px 4px;}
+  .form input,.form textarea,.form select{width:100%; border:1px solid var(--input-line); background:var(--input); color:var(--text); border-radius:12px;
                               padding:11px 12px; font:inherit; outline:none;}
-  .form input:focus, .form textarea:focus{border-color:var(--accent);}
+  .form select{appearance:none; -webkit-appearance:none; background:var(--input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A94A3' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right:34px;}
+  .form input:focus,.form textarea:focus,.form select:focus{border-color:var(--accent);}
   .form textarea{resize:vertical; min-height:96px; line-height:1.4;}
+  .ck{display:flex !important; align-items:center; gap:9px; margin:12px 2px 0 !important; font-size:13px !important; font-weight:700 !important; color:var(--text) !important; cursor:pointer;}
+  .ck input{width:20px !important; height:20px !important; accent-color:var(--accent); padding:0 !important; flex:0 0 20px;}
 
-  .toast{position:fixed; left:50%; transform:translateX(-50%) translateY(20px); bottom:calc(86px + env(safe-area-inset-bottom,0px)); z-index:99;
-         background:rgba(15,20,30,.92); color:#fff; padding:10px 16px; border-radius:14px; font-size:13px; font-weight:600; max-width:88vw;
+  .toast{position:fixed; left:50%; transform:translateX(-50%) translateY(20px); bottom:calc(92px + env(safe-area-inset-bottom,0px)); z-index:99;
+         background:var(--toast); color:#fff; padding:10px 16px; border-radius:14px; font-size:13px; font-weight:600; max-width:88vw;
          text-align:center; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;}
   .toast.on{opacity:1; transform:translateX(-50%) translateY(0);}
 
   .onb{position:fixed; inset:0; z-index:80; background:rgba(8,12,20,.55); display:none; align-items:center; justify-content:center; padding:22px;}
   .onb.on{display:flex;}
-  .onb-card{background:var(--card); border-radius:22px; padding:22px 20px 18px; max-width:360px; width:100%; text-align:center;}
+  .onb-card{background:var(--card-solid); border-radius:24px; padding:22px 20px 18px; max-width:370px; width:100%; text-align:center;}
   .onb-ico{width:56px; height:56px; border-radius:16px; margin:0 auto 10px; display:grid; place-items:center; font-weight:800; font-size:19px; color:#fff; background:linear-gradient(135deg,#57C8FF,#2F7CF6);}
   .onb-card h2{margin:0 0 6px; font-size:20px;}
   .onb-card p{margin:0 0 12px; font-size:13px; color:var(--hint); line-height:1.45;}
-  .onb-list{text-align:left; font-size:13px; line-height:1.45; margin-bottom:14px;}
+  .onb-list{text-align:left; font-size:12.5px; line-height:1.45; margin-bottom:14px;}
   .onb-list div{display:flex; gap:8px; padding:4px 0;}
   .onb-list b{color:var(--accent);}
 </style>
 </head>
 <body>
+<div class="bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <div class="app">
   <header class="head">
     <div>
@@ -194,26 +272,35 @@
 
   <!-- ================= Сегодня ================= -->
   <section class="pane on" id="pane-today">
-    <div class="hero">
-      <div class="hero-l">Демо подготовлено</div>
-      <div class="hero-big" id="heroBig">—</div>
-      <div class="bar"><i id="heroBar" style="width:0%"></i></div>
-      <div class="hero-m"><span>Отправлено в Telegram: <b id="heroSent">0</b></span><span id="heroUpd"></span></div>
+    <div class="hero today">
+      <div class="ring">
+        <svg viewBox="0 0 78 78"><defs><linearGradient id="ringGr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57c8ff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+          <circle class="trk" cx="39" cy="39" r="33"/><circle class="rbar" id="ringBar" cx="39" cy="39" r="33" stroke-dasharray="207.3" stroke-dashoffset="207.3"/></svg>
+        <div class="mid"><b id="ringBig">0</b><span id="ringSmall">/0</span></div>
+      </div>
+      <div style="min-width:0; flex:1">
+        <div class="htl">Демо готово</div>
+        <div class="htt" id="heroTitle">—</div>
+        <div class="hts" id="heroSub"></div>
+        <div class="hpill" id="heroPill" style="display:none"></div>
+      </div>
     </div>
-    <div class="tiles">
-      <div class="tile"><div class="n" id="kTotal">0</div><div class="t"><i class="dot" style="background:var(--orange)"></i>Компаний</div></div>
-      <div class="tile"><div class="n" id="kSent">0</div><div class="t"><i class="dot" style="background:var(--okc)"></i>Отправлено</div></div>
-      <div class="tile"><div class="n" id="kMrr">0 ₽</div><div class="t"><i class="dot" style="background:var(--accent)"></i>MRR</div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="n" id="kTotal">0</div><div class="t">Компаний</div></div>
+      <div class="kpi"><div class="n" id="kNewReq">0</div><div class="t">Заявок новых</div></div>
+      <div class="kpi"><div class="n" id="kDue">0 ₽</div><div class="t">К оплате</div></div>
     </div>
+    <div class="sec">Дела на сегодня</div>
+    <div class="group" id="tasks"></div>
     <div class="sec">Быстрые действия</div>
     <div class="group">
       <div class="r" onclick="switchTab('demo')">
-        <div class="ic" style="background:var(--accent-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div class="ic" style="background:linear-gradient(135deg,#7c5cff,#b39bff)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <div class="tx"><div class="tt">Демо и тексты</div><div class="st" id="qaDemoSub">готовые сообщения владельцу</div></div>
         <div class="chev">›</div>
       </div>
       <div class="r" onclick="openAdd()">
-        <div class="ic" style="background:var(--ok-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color:var(--ok)"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="ic" style="background:linear-gradient(135deg,#16a34a,#6ee7a0)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></div>
         <div class="tx"><div class="tt">Добавить компанию</div><div class="st">вручную или списком — появится в «Панели»</div></div>
         <div class="chev">›</div>
       </div>
@@ -239,8 +326,83 @@
     <div id="coList"></div>
   </section>
 
-  <!-- ================= Демо и текст ================= -->
+  <!-- ================= Заявки ================= -->
+  <section class="pane" id="pane-requests">
+    <div class="chips" id="reqChips"></div>
+    <div id="reqList"></div>
+  </section>
+
+  <!-- ================= Деньги ================= -->
+  <section class="pane" id="pane-money">
+    <div class="hero">
+      <div class="htl">Ожидается к оплате</div>
+      <div class="big" id="moneyBig">0 ₽</div>
+      <div class="hts" id="moneySub"></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="n">29 900 ₽</div><div class="t">Подключение</div></div>
+      <div class="kpi"><div class="n">19 900 ₽</div><div class="t">Абонентка / мес</div></div>
+    </div>
+    <div class="sec rowsec"><span>Платежи</span><button class="addbtn" onclick="openPay()">＋ Добавить</button></div>
+    <div id="payList"></div>
+    <div class="sec">Инструменты</div>
+    <div class="group">
+      <div class="r" onclick="switchTab('calc')">
+        <div class="ic" style="background:linear-gradient(135deg,#f59e0b,#fcd34d)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01M8 19h8"/></svg></div>
+        <div class="tx"><div class="tt">Калькулятор потерь</div><div class="st">потери на пропущенных звонках</div></div>
+        <div class="chev">›</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Ещё (хаб) ================= -->
+  <section class="pane" id="pane-more">
+    <div class="group">
+      <div class="r" onclick="switchTab('demo')">
+        <div class="ic" style="background:linear-gradient(135deg,#7c5cff,#b39bff)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div class="tx"><div class="tt">Демо и тексты</div><div class="st" id="moreDemoSub">короткое и подробное сообщение владельцу</div></div>
+        <div class="chev">›</div>
+      </div>
+      <div class="r" onclick="switchTab('cheat')">
+        <div class="ic" style="background:linear-gradient(135deg,#f59e0b,#fcd34d)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <div class="tx"><div class="tt">Шпаргалка продаж</div><div class="st">скрипт звонка и ответы на возражения</div></div>
+        <div class="chev">›</div>
+      </div>
+      <div class="r" onclick="switchTab('calls')">
+        <div class="ic" style="background:linear-gradient(135deg,#0ea5e9,#67e8f9)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></div>
+        <div class="tx"><div class="tt f"><span class="ttx">Тайные звонки</span><span class="badge blue">журнал</span></div><div class="st">дозвонились? · сколько ждал · записали?</div></div>
+        <div class="chev">›</div>
+      </div>
+      <div class="r" onclick="switchTab('analytics')">
+        <div class="ic" style="background:linear-gradient(135deg,#1b6dff,#57c8ff)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <div class="tx"><div class="tt">Аналитика</div><div class="st">воронка, конверсия, MRR, заявки</div></div>
+        <div class="chev">›</div>
+      </div>
+    </div>
+    <div class="sec">Прочее</div>
+    <div class="group">
+      <div class="r" onclick="switchTab('contact')">
+        <div class="ic" style="background:linear-gradient(135deg,#16a34a,#6ee7a0)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></div>
+        <div class="tx"><div class="tt">Контакт и настройки</div><div class="st">телефон владельца, бот, на главный экран</div></div>
+        <div class="chev">›</div>
+      </div>
+      <div class="r" onclick="openAdd()">
+        <div class="ic" style="background:linear-gradient(135deg,#f97316,#fdba74)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="tx"><div class="tt">Добавить компанию</div><div class="st">вручную или списком</div></div>
+        <div class="chev">›</div>
+      </div>
+      <div class="r" onclick="refreshData(true)">
+        <div class="ic" style="background:var(--seg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--hint)"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        <div class="tx"><div class="tt">Обновить данные</div><div class="st">данные из рабочей базы</div></div>
+        <div class="chev">›</div>
+      </div>
+    </div>
+    <div class="foot">AI-Ресепшн · мини-апп v3<br>данные из рабочей базы · <span id="moreUpd">—</span></div>
+  </section>
+
+  <!-- ================= Демо и текст (из «Ещё») ================= -->
   <section class="pane" id="pane-demo">
+    <div class="backrow"><button class="backlink" onclick="switchTab('more')">‹ Ещё</button></div>
     <select class="select" id="demoSel" onchange="onDemoSel()"></select>
     <div class="seg" id="demoSeg"><b data-seg="short" class="on" onclick="setDemoSeg('short')">Короткое</b><b data-seg="long" onclick="setDemoSeg('long')">Подробное</b></div>
     <div class="msg" id="demoText"></div>
@@ -248,8 +410,45 @@
     <div id="demoAfter"></div>
   </section>
 
+  <!-- ================= Шпаргалка ================= -->
+  <section class="pane" id="pane-cheat">
+    <div class="backrow"><button class="backlink" onclick="switchTab('more')">‹ Ещё</button></div>
+    <div id="cheatList"></div>
+  </section>
+
+  <!-- ================= Тайные звонки ================= -->
+  <section class="pane" id="pane-calls">
+    <div class="backrow"><button class="backlink" onclick="switchTab('more')">‹ Ещё</button></div>
+    <button class="btn acc wide" onclick="openCall()" style="margin:0 0 10px">＋ Добавить звонок</button>
+    <div id="callsList"></div>
+  </section>
+
+  <!-- ================= Аналитика ================= -->
+  <section class="pane" id="pane-analytics">
+    <div class="backrow"><button class="backlink" onclick="switchTab('more')">‹ Ещё</button></div>
+    <div id="anBody"></div>
+  </section>
+
+  <!-- ================= Калькулятор потерь ================= -->
+  <section class="pane" id="pane-calc">
+    <div class="backrow"><button class="backlink" onclick="switchTab('money')">‹ Деньги</button></div>
+    <div class="card form" style="padding-top:4px">
+      <label>Средний чек, ₽</label><input id="cCheck" type="number" inputmode="decimal" value="5000" oninput="calcLoss()">
+      <label>Пропущенных звонков в неделю</label><input id="cMissed" type="number" inputmode="decimal" value="5" oninput="calcLoss()">
+      <label>Доля пропущенных, которые стали бы заявками, %</label><input id="cPct" type="number" inputmode="decimal" value="50" oninput="calcLoss()">
+      <label>Стоимость обслуживания, ₽/мес</label><input id="cCost" type="number" inputmode="decimal" value="19900" oninput="calcLoss()">
+    </div>
+    <div class="hero">
+      <div class="htl">Потери в месяц</div>
+      <div class="big" id="cMonth">—</div>
+      <div class="hts" id="cYear"></div>
+      <div class="hpill" id="cVerdict" style="border-radius:12px; padding:5px 10px; line-height:1.35; white-space:normal; display:block"></div>
+    </div>
+  </section>
+
   <!-- ================= Контакт ================= -->
   <section class="pane" id="pane-contact">
+    <div class="backrow"><button class="backlink" onclick="switchTab('more')">‹ Ещё</button></div>
     <div class="card" id="contactHead"></div>
     <div class="sec">Как пользоваться</div>
     <div class="group" id="howto"></div>
@@ -267,7 +466,7 @@
       </div>
       <div class="r" onclick="refreshData(true)">
         <div class="ic" style="background:var(--seg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--hint)"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
-        <div class="tx"><div class="tt">Обновить данные</div><div class="st">перечитать data.json</div></div>
+        <div class="tx"><div class="tt">Обновить данные</div><div class="st">данные из рабочей базы</div></div>
         <div class="chev">›</div>
       </div>
     </div>
@@ -276,12 +475,11 @@
 </div>
 
 <nav class="tabbar" id="tabbar">
-  <div class="in">
-    <button class="tab on" data-tab="today" onclick="switchTab('today')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Сегодня</button>
-    <button class="tab" data-tab="companies" onclick="switchTab('companies')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>Компании</button>
-    <button class="tab" data-tab="demo" onclick="switchTab('demo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Демо</button>
-    <button class="tab" data-tab="contact" onclick="switchTab('contact')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Контакт</button>
-  </div>
+  <button class="tab on" data-tab="today" onclick="switchTab('today')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Сегодня</button>
+  <button class="tab" data-tab="companies" onclick="switchTab('companies')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>Компании</button>
+  <button class="tab" data-tab="requests" onclick="switchTab('requests')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg>Заявки<i class="bdg" id="bdgReq" style="display:none"></i></button>
+  <button class="tab" data-tab="money" onclick="switchTab('money')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><path d="M16 15h3"/></svg>Деньги<i class="bdg" id="bdgMoney" style="display:none"></i></button>
+  <button class="tab" data-tab="more" onclick="switchTab('more')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>Ещё</button>
 </nav>
 
 <!-- ================= Шторка компании ================= -->
@@ -316,7 +514,46 @@
         <textarea id="fBulk" placeholder="АвтоМастер; +7 999 111-22-33; ул. Мира, 5&#10;ШиноСервис; +7 999 222-33-44; ул. Ленина, 10"></textarea>
         <button class="btn acc wide" onclick="submitBulk()">Добавить списком</button>
       </div>
-      <p class="muted small" style="margin:12px 2px 0; line-height:1.4">Кнопки добавления работают, когда мини-апп открыт кнопкой «AI-Ресепшн» внизу чата (или из этого списка команд). Компания появится в списке через несколько секунд.</p>
+      <p class="muted small" style="margin:12px 2px 0; line-height:1.4">Кнопки работают, когда мини-апп открыт кнопкой «AI-Ресепшн» внизу чата. Компания появится в списке через несколько секунд.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Шторка «Добавить платёж» ================= -->
+<div class="sheet-bg" id="sheetPayBg" onclick="if(event.target===this) closePay()">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><div class="sh-t">Добавить платёж</div><div class="sh-s">Попадёт в «Панель» приложения и во вкладку «Деньги»</div></div>
+      <button class="x" onclick="closePay()">✕</button>
+    </div>
+    <div class="form">
+      <label>Компания *</label><select id="pCompany"></select>
+      <label>Тип платежа</label><select id="pType" onchange="syncPayAmount(false)"></select>
+      <label>Сумма, ₽</label><input id="pAmount" type="number" inputmode="decimal" placeholder="0">
+      <label>Комментарий</label><input id="pComment" placeholder="Например: оплата за декабрь" autocomplete="off">
+      <label class="ck"><input type="checkbox" id="pPaid"><span>Уже оплачен</span></label>
+      <button class="btn acc wide" onclick="submitPay()">Добавить платёж</button>
+      <p class="muted small" style="margin:12px 2px 0; line-height:1.4">Если отметить «Абонентка 19 900» оплаченной — следующий платёж компании автоматически перенесётся на месяц вперёд.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Шторка «Добавить звонок» ================= -->
+<div class="sheet-bg" id="sheetCallBg" onclick="if(event.target===this) closeCall()">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><div class="sh-t">Тайный звонок</div><div class="sh-s">Запись в журнал и аудит связи</div></div>
+      <button class="x" onclick="closeCall()">✕</button>
+    </div>
+    <div class="form">
+      <label>Компания *</label><select id="cCompany"></select>
+      <label class="ck"><input type="checkbox" id="cReached"><span>Дозвонились</span></label>
+      <label>Сколько секунд ждал ответа</label><input id="cWait" type="number" inputmode="numeric" placeholder="например, 25">
+      <label>Записали на услугу?</label><select id="cBooked"></select>
+      <label>Кто ответил</label><input id="cWho" placeholder="администратор / владелец / никто" autocomplete="off">
+      <label>Комментарий</label><input id="cComment" placeholder="необязательно" autocomplete="off">
+      <button class="btn acc wide" onclick="submitCall()">Записать звонок</button>
+      <p class="muted small" style="margin:12px 2px 0; line-height:1.4">После записи звонка у компании обновится дата последнего контакта.</p>
     </div>
   </div>
 </div>
@@ -326,11 +563,12 @@
   <div class="onb-card">
     <div class="onb-ico">AI</div>
     <h2>AI-Ресепшн</h2>
-    <p>Карманная версия вашей «Панели»: компании, готовые демо-стенды и тексты для владельцев автосервисов.</p>
+    <p>Карманная версия «Панели»: компании, заявки из демо-стенда, платежи и тексты для владельцев автосервисов.</p>
     <div class="onb-list">
-      <div><b>1</b><span>«Компании» — список, поиск, статусы. Нажми на компанию — откроется карточка.</span></div>
-      <div><b>2</b><span>«Демо» — короткое и подробное сообщение владельцу. «Отправить в бот» присылает демо в чат.</span></div>
-      <div><b>3</b><span>«+ Добавить» — новая компания сразу попадёт в Панель приложения.</span></div>
+      <div><b>1</b><span>«Сегодня» — сводка и дела: новые заявки, платежи, дозвоны.</span></div>
+      <div><b>2</b><span>«Компании» — поиск, статусы, демо и тексты. Нажми на компанию — откроется карточка.</span></div>
+      <div><b>3</b><span>«Заявки» — лиды, которые принял AI. «Деньги» — платежи и «отметить оплату».</span></div>
+      <div><b>4</b><span>«Ещё» — демо и тексты, шпаргалка продаж, тайные звонки, аналитика, контакт.</span></div>
     </div>
     <button class="btn acc wide" onclick="closeOnb()">Понятно</button>
   </div>
@@ -339,7 +577,7 @@
 <div class="toast" id="toast"></div>
 
 <!--SEED_START-->
-<script id="seedData" type="application/json">{"generated_at": "28.12.2026 22:18:58", "company_name": "ТурбоСервис", "contact_phone": "+7 (495) 000-12-34", "summary": {"total": 30, "in_work": 0, "clients": 0, "mrr": 0.0, "conversion": 0.0, "prepared": 30, "sent": 1, "statuses": {"Новый": 30}}, "companies": [{"id": 58, "name": "Движител", "phone": "+7 (925) 921-25-25, +7 (925) 823-25-25", "address": "Пограничная улица, 25", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001106090856"}, {"id": 59, "name": "Починим.com", "phone": "+7 (926) 067-57-57", "address": "Инженерная улица, 6в", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001022855089"}, {"id": 60, "name": "Fit service", "phone": "+7 (499) 270-16-12", "address": "Новоугличское шоссе, 73а", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001022863871"}, {"id": 61, "name": "Vagserviceplus", "phone": "+7 (495) 784-07-76, +7 (985) 784-07-76", "address": "Московское шоссе, 29в (1 этаж)", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001050044063"}, {"id": 62, "name": "Автобаня", "phone": "+7 (967) 101-56-77", "address": "Московское шоссе, вл22Б", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001022862439"}, {"id": 63, "name": "Лечу Авто", "phone": "+7 (901) 585-55-99, +7 (901) 500-87-87", "address": "Скобяное шоссе, 4а", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001050044556"}, {"id": 64, "name": "Автозвук", "phone": "+7 (916) 850-00-55, +7 (916) 939-36-78", "address": "проспект Красной Армии, 52а (1 этаж)", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001022860420"}, {"id": 65, "name": "Авантайм Haval", "phone": "+7 (495) 116-92-97, +7 (495) 186-43-12", "address": "Новоугличское шоссе, 87", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001067309594"}, {"id": 66, "name": "Про бумер", "phone": "+7 (917) 592-11-21", "address": "Скобяное шоссе, 2г", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001101708274"}, {"id": 67, "name": "Ivanor", "phone": "+7 (495) 127-44-03, +7 (499) 322-36-72, +7 (495) 212-16-06, +7 (495) 927-59-35", "address": "Ярославское шоссе, 4Б ст1", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001061186706"}, {"id": 68, "name": "Свр", "phone": "+7 (916) 284-11-28", "address": "Ярославское шоссе, 4в ст2", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001050044054"}, {"id": 69, "name": "Автоимперия", "phone": "+7 (925) 624-20-90, +7 (904) 568-28-97", "address": "Железнодорожная улица, 46 (1 этаж)", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001022854568"}, {"id": 70, "name": "Рулевой", "phone": "+7 (985) 267-87-79", "address": "Пограничная улица, 9а", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001022865129"}, {"id": 71, "name": "Авантайм Хёндэ", "phone": "+7 (495) 116-92-97", "address": "Новоугличское шоссе, 87а", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001044614762"}, {"id": 72, "name": "Альянс", "phone": "+7 (965) 438-05-05", "address": "Центральная улица, 2в ст1", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001044722736"}, {"id": 73, "name": "Автостиль", "phone": "+7 (499) 322-36-72", "address": "Ярославское шоссе, 4Б ст1", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001022867711"}, {"id": 74, "name": "АвтоДепо", "phone": "+7 (916) 482-48-71, +7 (985) 700-37-00, +7 (496) 541-53-41", "address": "улица Симоненкова, 19а к4", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001022865641"}, {"id": 75, "name": "Авто эксет", "phone": "+7 (916) 377-50-50", "address": "Бероунская улица, 7а", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001042804748"}, {"id": 76, "name": "Автопик-Сервис", "phone": "+7 (926) 612-77-40", "address": "Московское шоссе, 19а ст1", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001023600948"}, {"id": 77, "name": "Автосервис", "phone": "+7 (909) 162-02-78, +7 (496) 547-59-50", "address": "Хотьковский проезд, 13 ст3", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001022866671"}, {"id": 78, "name": "Vianor", "phone": "+7 (495) 540-54-74", "address": "Московское шоссе, 42 (1 этаж)", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001061065067"}, {"id": 79, "name": "Фаворит", "phone": "+7 (496) 546-06-32, +7 (915) 155-09-55", "address": "Ярославское шоссе, 4Б ст1", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001022867708"}, {"id": 80, "name": "Hunter 3D", "phone": "+7 (926) 886-86-60, +7 (916) 464-27-01", "address": "Ярославское шоссе, 4в ст4", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001071451519"}, {"id": 81, "name": "Автосервис", "phone": "+7 (915) 044-70-79", "address": "ГСК Юбилейный, 528/4 (528/2 бокс)", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001068996340"}, {"id": 82, "name": "Grand auto", "phone": "+7 (929) 675-75-00", "address": "", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001048427023"}, {"id": 83, "name": "Авторитет", "phone": "+7 (926) 180-78-57", "address": "", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001071753976"}, {"id": 84, "name": "Ezee", "phone": "+7 (925) 535-63-57", "address": "Ярославское шоссе, 1а", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001048506471"}, {"id": 85, "name": "Сервис-люкс", "phone": "+7 (496) 540-55-80, +7 (964) 787-47-86, +7 (496) 544-55-80, +7 (926) 138-59-17", "address": "Московское шоссе, 21 ст2 (вход в бухгалтерию, ремонтные боксы на заднем дворе)", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001022862292"}, {"id": 86, "name": "АПС-Сервис", "phone": "+7 (964) 593-73-73", "address": "Центральная улица, 1 ст1", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001041543807"}, {"id": 87, "name": "КузовCar", "phone": "+7 (926) 829-86-96", "address": "Железнодорожная улица, 46", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "map": "https://2gis.ru/sergiev-posad/firm/70000001063383734"}], "prepared": {"58": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Движител» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Движител» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Движител_58.html", "tg_sent_at": "28.12.2026 21:02", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "59": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Починим.com» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Починим.com» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Починим_com_59.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "60": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Fit service» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Fit service» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Fit_service_60.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "61": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Vagserviceplus» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Vagserviceplus» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Vagserviceplus_61.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "62": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автобаня» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автобаня» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автобаня_62.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "63": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Лечу Авто» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Лечу Авто» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Лечу_Авто_63.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "64": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автозвук» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автозвук» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автозвук_64.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "65": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Авантайм Haval» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Авантайм Haval» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Авантайм_Haval_65.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "66": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Про бумер» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Про бумер» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Про_бумер_66.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "67": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Ivanor» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Ivanor» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Ivanor_67.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "68": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Свр» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Свр» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Свр_68.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "69": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автоимперия» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автоимперия» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автоимперия_69.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "70": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Рулевой» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Рулевой» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Рулевой_70.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "71": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Авантайм Хёндэ» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Авантайм Хёндэ» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Авантайм_Хёндэ_71.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "72": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Альянс» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Альянс» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Альянс_72.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "73": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автостиль» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автостиль» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автостиль_73.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "74": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «АвтоДепо» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «АвтоДепо» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_АвтоДепо_74.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "75": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Авто эксет» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Авто эксет» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Авто_эксет_75.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "76": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автопик-Сервис» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автопик-Сервис» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автопик_Сервис_76.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "77": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автосервис» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автосервис» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автосервис_77.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "78": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Vianor» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Vianor» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Vianor_78.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "79": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Фаворит» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Фаворит» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Фаворит_79.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "80": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Hunter 3D» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Hunter 3D» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Hunter_3D_80.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "81": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автосервис» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автосервис» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автосервис_81.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "82": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Grand auto» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Grand auto» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Grand_auto_82.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "83": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Авторитет» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Авторитет» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Авторитет_83.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "84": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Ezee» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Ezee» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Ezee_84.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "85": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Сервис-люкс» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Сервис-люкс» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Сервис_люкс_85.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "86": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «АПС-Сервис» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «АПС-Сервис» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_АПС_Сервис_86.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "87": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «КузовCar» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «КузовCar» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_КузовCar_87.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}}}</script>
+<script id="seedData" type="application/json">{"generated_at": "28.12.2026 23:09:05", "company_name": "ТурбоСервис", "contact_phone": "+7 (495) 000-12-34", "summary": {"total": 30, "in_work": 0, "clients": 0, "mrr": 0.0, "conversion": 0.0, "prepared": 30, "sent": 1, "statuses": {"Новый": 30}, "new_requests": 31}, "companies": [{"id": 58, "name": "Движител", "phone": "+7 (925) 921-25-25, +7 (925) 823-25-25", "address": "Пограничная улица, 25", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001106090856", "pay_due": "normal"}, {"id": 59, "name": "Починим.com", "phone": "+7 (926) 067-57-57", "address": "Инженерная улица, 6в", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001022855089", "pay_due": "normal"}, {"id": 60, "name": "Fit service", "phone": "+7 (499) 270-16-12", "address": "Новоугличское шоссе, 73а", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001022863871", "pay_due": "normal"}, {"id": 61, "name": "Vagserviceplus", "phone": "+7 (495) 784-07-76, +7 (985) 784-07-76", "address": "Московское шоссе, 29в (1 этаж)", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001050044063", "pay_due": "normal"}, {"id": 62, "name": "Автобаня", "phone": "+7 (967) 101-56-77", "address": "Московское шоссе, вл22Б", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001022862439", "pay_due": "normal"}, {"id": 63, "name": "Лечу Авто", "phone": "+7 (901) 585-55-99, +7 (901) 500-87-87", "address": "Скобяное шоссе, 4а", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001050044556", "pay_due": "normal"}, {"id": 64, "name": "Автозвук", "phone": "+7 (916) 850-00-55, +7 (916) 939-36-78", "address": "проспект Красной Армии, 52а (1 этаж)", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001022860420", "pay_due": "normal"}, {"id": 65, "name": "Авантайм Haval", "phone": "+7 (495) 116-92-97, +7 (495) 186-43-12", "address": "Новоугличское шоссе, 87", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001067309594", "pay_due": "normal"}, {"id": 66, "name": "Про бумер", "phone": "+7 (917) 592-11-21", "address": "Скобяное шоссе, 2г", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001101708274", "pay_due": "normal"}, {"id": 67, "name": "Ivanor", "phone": "+7 (495) 127-44-03, +7 (499) 322-36-72, +7 (495) 212-16-06, +7 (495) 927-59-35", "address": "Ярославское шоссе, 4Б ст1", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001061186706", "pay_due": "normal"}, {"id": 68, "name": "Свр", "phone": "+7 (916) 284-11-28", "address": "Ярославское шоссе, 4в ст2", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001050044054", "pay_due": "normal"}, {"id": 69, "name": "Автоимперия", "phone": "+7 (925) 624-20-90, +7 (904) 568-28-97", "address": "Железнодорожная улица, 46 (1 этаж)", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001022854568", "pay_due": "normal"}, {"id": 70, "name": "Рулевой", "phone": "+7 (985) 267-87-79", "address": "Пограничная улица, 9а", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001022865129", "pay_due": "normal"}, {"id": 71, "name": "Авантайм Хёндэ", "phone": "+7 (495) 116-92-97", "address": "Новоугличское шоссе, 87а", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001044614762", "pay_due": "normal"}, {"id": 72, "name": "Альянс", "phone": "+7 (965) 438-05-05", "address": "Центральная улица, 2в ст1", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001044722736", "pay_due": "normal"}, {"id": 73, "name": "Автостиль", "phone": "+7 (499) 322-36-72", "address": "Ярославское шоссе, 4Б ст1", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001022867711", "pay_due": "normal"}, {"id": 74, "name": "АвтоДепо", "phone": "+7 (916) 482-48-71, +7 (985) 700-37-00, +7 (496) 541-53-41", "address": "улица Симоненкова, 19а к4", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001022865641", "pay_due": "normal"}, {"id": 75, "name": "Авто эксет", "phone": "+7 (916) 377-50-50", "address": "Бероунская улица, 7а", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001042804748", "pay_due": "normal"}, {"id": 76, "name": "Автопик-Сервис", "phone": "+7 (926) 612-77-40", "address": "Московское шоссе, 19а ст1", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001023600948", "pay_due": "normal"}, {"id": 77, "name": "Автосервис", "phone": "+7 (909) 162-02-78, +7 (496) 547-59-50", "address": "Хотьковский проезд, 13 ст3", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001022866671", "pay_due": "normal"}, {"id": 78, "name": "Vianor", "phone": "+7 (495) 540-54-74", "address": "Московское шоссе, 42 (1 этаж)", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001061065067", "pay_due": "normal"}, {"id": 79, "name": "Фаворит", "phone": "+7 (496) 546-06-32, +7 (915) 155-09-55", "address": "Ярославское шоссе, 4Б ст1", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001022867708", "pay_due": "normal"}, {"id": 80, "name": "Hunter 3D", "phone": "+7 (926) 886-86-60, +7 (916) 464-27-01", "address": "Ярославское шоссе, 4в ст4", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001071451519", "pay_due": "normal"}, {"id": 81, "name": "Автосервис", "phone": "+7 (915) 044-70-79", "address": "ГСК Юбилейный, 528/4 (528/2 бокс)", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001068996340", "pay_due": "normal"}, {"id": 82, "name": "Grand auto", "phone": "+7 (929) 675-75-00", "address": "", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001048427023", "pay_due": "normal"}, {"id": 83, "name": "Авторитет", "phone": "+7 (926) 180-78-57", "address": "", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001071753976", "pay_due": "normal"}, {"id": 84, "name": "Ezee", "phone": "+7 (925) 535-63-57", "address": "Ярославское шоссе, 1а", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001048506471", "pay_due": "normal"}, {"id": 85, "name": "Сервис-люкс", "phone": "+7 (496) 540-55-80, +7 (964) 787-47-86, +7 (496) 544-55-80, +7 (926) 138-59-17", "address": "Московское шоссе, 21 ст2 (вход в бухгалтерию, ремонтные боксы на заднем дворе)", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001022862292", "pay_due": "normal"}, {"id": 86, "name": "АПС-Сервис", "phone": "+7 (964) 593-73-73", "address": "Центральная улица, 1 ст1", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001041543807", "pay_due": "normal"}, {"id": 87, "name": "КузовCar", "phone": "+7 (926) 829-86-96", "address": "Железнодорожная улица, 46", "hours": "", "status": "Новый", "next_payment": "", "monthly_amount": 19900.0, "source": "2ГИС (ParserGod)", "created_at": "2026-12-25 00:19:33", "last_contact": "", "map": "https://2gis.ru/sergiev-posad/firm/70000001063383734", "pay_due": "normal"}], "prepared": {"58": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Движител» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Движител» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Движител_58.html", "tg_sent_at": "28.12.2026 21:02", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "59": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Починим.com» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Починим.com» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Починим_com_59.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "60": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Fit service» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Fit service» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Fit_service_60.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "61": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Vagserviceplus» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Vagserviceplus» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Vagserviceplus_61.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "62": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автобаня» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автобаня» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автобаня_62.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "63": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Лечу Авто» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Лечу Авто» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Лечу_Авто_63.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "64": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автозвук» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автозвук» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автозвук_64.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "65": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Авантайм Haval» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Авантайм Haval» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Авантайм_Haval_65.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "66": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Про бумер» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Про бумер» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Про_бумер_66.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "67": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Ivanor» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Ivanor» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Ivanor_67.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "68": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Свр» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Свр» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Свр_68.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "69": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автоимперия» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автоимперия» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автоимперия_69.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "70": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Рулевой» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Рулевой» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Рулевой_70.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "71": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Авантайм Хёндэ» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Авантайм Хёндэ» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Авантайм_Хёндэ_71.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "72": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Альянс» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Альянс» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Альянс_72.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "73": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автостиль» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автостиль» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автостиль_73.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "74": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «АвтоДепо» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «АвтоДепо» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_АвтоДепо_74.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "75": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Авто эксет» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Авто эксет» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Авто_эксет_75.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "76": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автопик-Сервис» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автопик-Сервис» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автопик_Сервис_76.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "77": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автосервис» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автосервис» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автосервис_77.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "78": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Vianor» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Vianor» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Vianor_78.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "79": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Фаворит» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Фаворит» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Фаворит_79.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "80": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Hunter 3D» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Hunter 3D» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Hunter_3D_80.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "81": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Автосервис» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Автосервис» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Автосервис_81.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "82": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Grand auto» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Grand auto» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Grand_auto_82.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "83": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Авторитет» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Авторитет» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Авторитет_83.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "84": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Ezee» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Ezee» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Ezee_84.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "85": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «Сервис-люкс» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «Сервис-люкс» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_Сервис_люкс_85.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "86": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «АПС-Сервис» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «АПС-Сервис» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_АПС_Сервис_86.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}, "87": {"short": "Здравствуйте! Я делаю AI-администратора для автосервисов: он отвечает на звонки, когда вы заняты или закрыты, и сам записывает клиентов. В демо он, например, записывает на «Замена масла» — 2 900 ₽. Для «КузовCar» демо уже готово — пример диалога во вложении (открывается в браузере). Показать вживую за 5 минут?", "long": "Здравствуйте!\n\nДелаю AI-администратора для автосервисов: он принимает обращения, когда администратор занят или сервис закрыт, отвечает по услугам и ценам, уточняет услугу, время, имя и телефон и присылает готовую заявку в Telegram.\n\nДля «КузовCar» я уже собрал демо-стенд — пример диалога во вложении (открывается в браузере).\n\nВ этом примере AI принял заявку:\n• Услуга: Замена масла\n• Время: 28.12 в 14:30\n• Имя: Иван\n• Телефон: +7 (916) 123-45-67\n\nПрайс в демо — пример: «Замена масла» — 2 900 ₽, «Шиномонтаж» — 1 800 ₽, «Развал-схождение» — 2 500 ₽. В живом варианте подставляются ваши услуги и цены.\n\nПокажу за 10 минут, как это работает, — номер привязывать не нужно. Когда удобно?", "html_name": "demo_КузовCar_87.html", "tg_sent_at": "", "tg_error": "", "request": {"service": "Замена масла", "when": "2026-12-28 14:30", "name": "Иван", "phone": "+7 (916) 123-45-67"}}}, "requests": [{"id": 31, "company_id": 87, "company_name": "КузовCar", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:33"}, {"id": 30, "company_id": 86, "company_name": "АПС-Сервис", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:33"}, {"id": 29, "company_id": 85, "company_name": "Сервис-люкс", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:33"}, {"id": 28, "company_id": 84, "company_name": "Ezee", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:33"}, {"id": 27, "company_id": 83, "company_name": "Авторитет", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:33"}, {"id": 26, "company_id": 82, "company_name": "Grand auto", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:33"}, {"id": 25, "company_id": 81, "company_name": "Автосервис", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:33"}, {"id": 24, "company_id": 80, "company_name": "Hunter 3D", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:33"}, {"id": 23, "company_id": 79, "company_name": "Фаворит", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 22, "company_id": 78, "company_name": "Vianor", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 21, "company_id": 77, "company_name": "Автосервис", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 20, "company_id": 76, "company_name": "Автопик-Сервис", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 19, "company_id": 75, "company_name": "Авто эксет", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 18, "company_id": 74, "company_name": "АвтоДепо", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 17, "company_id": 73, "company_name": "Автостиль", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 16, "company_id": 72, "company_name": "Альянс", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 15, "company_id": 71, "company_name": "Авантайм Хёндэ", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 14, "company_id": 70, "company_name": "Рулевой", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 13, "company_id": 69, "company_name": "Автоимперия", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 12, "company_id": 68, "company_name": "Свр", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 11, "company_id": 67, "company_name": "Ivanor", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 10, "company_id": 66, "company_name": "Про бумер", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 9, "company_id": 65, "company_name": "Авантайм Haval", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 8, "company_id": 64, "company_name": "Автозвук", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:32"}, {"id": 7, "company_id": 63, "company_name": "Лечу Авто", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:31"}, {"id": 6, "company_id": 62, "company_name": "Автобаня", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:31"}, {"id": 5, "company_id": 61, "company_name": "Vagserviceplus", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:31"}, {"id": 4, "company_id": 60, "company_name": "Fit service", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:31"}, {"id": 3, "company_id": 59, "company_name": "Починим.com", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:31"}, {"id": 2, "company_id": 58, "company_name": "Движител", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-28 14:30", "status": "Новая", "created_at": "2026-12-27 16:51:31"}, {"id": 1, "company_id": 62, "company_name": "Автобаня", "name": "Иван", "phone": "+7 (916) 123-45-67", "service": "Замена масла", "desired_datetime": "2026-12-27 14:30", "status": "Новая", "created_at": "2026-12-26 20:51:53"}], "finance": {"mrr": 0.0, "clients": 0, "paid_total": 0, "unpaid_total": 0, "payments": []}, "calls": [], "cheatsheet": [{"title": "Скрипт первого звонка администратору", "text": "Здравствуйте! Подскажите, кто у вас отвечает за запись клиентов по телефону?\nПонимаю. Хотел бы на 2 минуты обсудить один момент: когда администратор занят или сервис закрыт, звонки уходят в пропущенные. Сколько примерно заявок вы теряете за неделю?\nЯ делаю AI-администратора для автосервисов: он отвечает на пропущенные звонки, сразу уточняет услугу, удобное время, имя и телефон и присылает готовую заявку. Можно показать на ваших услугах за 10 минут — без установки и без привязки вашего номера. Когда удобно созвониться: сегодня после 17:00 или завтра утром?"}, {"title": "Короткое сообщение владельцу", "text": "Здравствуйте! Проверил связь в вашем автосервисе: часть звонков не получает ответа. Сделал короткий аудит и могу показать, как AI-администратор записывает клиентов в пропущенные часы. Покажу живой пример на 5 минут — когда удобно?"}, {"title": "Возражение: «У нас есть администратор»", "text": "Отлично, AI его не заменяет. Администратор не может ответить одновременно на три звонка, уходит на обеденный перерыв и не работает после закрытия. AI подхватывает именно пропущенные и занятые звонки, собирает имя, телефон, услугу и время и передаёт готовую заявку вашему администратору."}, {"title": "Возражение: «А вдруг нахамит клиенту?»", "text": "Поэтому стартуем с пилота 7–14 дней: вы сами слушаете все записи, скрипт и цены согласуем вместе. На сложный вопрос или жалобу AI сразу передаёт администратору и ставит заявку «Требуется человек». Если качество не устроит — ничего не платите."}, {"title": "Возражение: «Дорого»", "text": "Давайте посчитаем на цифрах: один пропущенный клиент при среднем чеке 5 000 ₽ и 5 пропущенных звонках в неделю — это до 50 000 ₽ в месяц. Обслуживание 19 900 ₽ окупается, если вернуть всего 4 заявки. Я могу показать расчёт именно по вашим данным из тайных звонков."}, {"title": "Возражение: «Боимся за данные»", "text": "Понимаю, это важно. Мы не собираем паспорта, медкарты и данные карт: только имя, телефон, услугу и удобное время. Данные храним в РФ, согласие на обработку и уведомление о записи звонка включаются в сценарий. На пилоте вы контролируете все записи и можете удалить их в любой момент."}, {"title": "Возражение: «Нам это не нужно»", "text": "Понял. Тогда просто оставлю вам аудит связи: во сколько часов у вас пропускали звонки и сколько секунд ждали клиенты. Если решите попробовать — вернёмся к разговору, без навязывания."}]}</script>
 <!--SEED_END-->
 
 <script>
@@ -348,16 +586,30 @@ try { if (tg) { tg.ready(); tg.expand(); } } catch (e) {}
 
 const BOT_LINK = 'https://t.me/feinfurhfdo_bot';
 const STATUSES = ['Новый','Дозвон','Тайный звонок сделан','Демо показано','Пилот','Клиент','Отказ'];
+const IN_WORK = ['Дозвон','Тайный звонок сделан','Демо показано','Пилот'];
+const REQ_STATUSES = ['Новая','Требуется человек','Подтверждена','Отменена'];
+const PAY_TYPES = [['Подключение 29 900', 29900], ['Абонентка 19 900', 19900], ['Другое', 0]];
+const BOOKED = ['да','нет','не дошло'];
 const AVC = ['#3390EC','#7C5CFF','#FF9500','#22A34A','#E64980','#0EA5B7','#F0623B','#8B5CF6'];
-const TITLES = { today:'Сегодня', companies:'Компании', demo:'Демо и текст', contact:'Контакт' };
+const TITLES = { today:'Сегодня', companies:'Компании', requests:'Заявки', money:'Деньги', more:'Ещё', demo:'Демо и текст', cheat:'Шпаргалка', calls:'Тайные звонки', analytics:'Аналитика', calc:'Калькулятор потерь', contact:'Контакт' };
+const BAR = { demo:'more', cheat:'more', calls:'more', analytics:'more', contact:'more', calc:'money' };
 const IN_TG = !!(tg && ((tg.platform && tg.platform !== 'unknown') || tg.initData || (tg.initDataUnsafe && tg.initDataUnsafe.user)));
 
-let DATA = { companies: [], prepared: {}, summary: {} };
+const SVG_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>';
+const SVG_RUB = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M7 20V4h6a4 4 0 0 1 0 8H7"/><path d="M5 15h10"/></svg>';
+const SVG_BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
+const SVG_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+const SVG_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const SVG_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>';
+const SVG_PHONE_S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>';
+const SVG_WA_S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+
+let DATA = { companies: [], prepared: {}, summary: {}, requests: [], finance: {}, calls: [], cheatsheet: [] };
 let TAB = 'today';
-let coFilter = 'all', coQuery = '';
+let coFilter = 'all', coQuery = '', reqFilter = 'new';
 let demoId = null, demoSeg = 'short';
 let coId = null, coSeg = 'short';
-let modal = null;               // 'co' | 'add' | null
+let modal = null;               // 'co' | 'add' | 'pay' | 'call' | null
 
 /* ---------- Telegram helpers ---------- */
 function hap(kind) {
@@ -372,7 +624,7 @@ function hap(kind) {
 }
 function canSend() { return !!(tg && tg.sendData && !tg.initData); }
 function sendAction(payload) {
-  if (!tg || !tg.sendData) { toast('Открой мини-апп из Telegram'); return false; }
+  if (!tg || !tg.sendData) { toast('Открой мини-апп из Telegram'); hap('warn'); return false; }
   if (tg.initData) {
     toast('Открой мини-апп кнопкой «AI-Ресепшн» внизу чата — тогда отправка заработает');
     hap('warn');
@@ -385,7 +637,9 @@ function sendAction(payload) {
 /* ---------- theme ---------- */
 function applyScheme() {
   let dark;
-  if (tg) dark = tg.colorScheme === 'dark';
+  const q = (location.search || '').match(/scheme=(dark|light)/);
+  if (q) dark = q[1] === 'dark';
+  else if (tg) dark = tg.colorScheme === 'dark';
   else dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.scheme = dark ? 'dark' : 'light';
 }
@@ -405,12 +659,38 @@ function firstPhone(s) {
 function telHref(s) { const p = firstPhone(s); return 'tel:' + (p.d.startsWith('7') ? '+' + p.d : p.d); }
 function waHref(s) { const p = firstPhone(s); const d = p.d.startsWith('8') ? '7' + p.d.slice(1) : p.d; return 'https://wa.me/' + d; }
 function shortDate(s) { const t = String(s || '').trim(); return t.length > 10 ? t.slice(0, 5) + ' ' + t.slice(-5) : t; }
+function fmtWhen(s) {
+  const t = String(s || '').trim();
+  const m = t.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
+  if (!m) return t;
+  return m[3] + '.' + m[2] + (m[4] ? ' в ' + m[4] + ':' + m[5] : '');
+}
+function fmtDay(s) { const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '.' + m[2] : String(s || ''); }
+function daysTo(s) {
+  const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  return Math.round((d - now) / 86400000);
+}
+function plural(n, one, few, many) { n = Math.abs(Number(n) || 0) % 100; const n1 = n % 10; if (n > 10 && n < 20) return many; if (n1 > 1 && n1 < 5) return few; if (n1 === 1) return one; return many; }
 function companies() { return Array.isArray(DATA.companies) ? DATA.companies : []; }
 function preparedOf(id) { return (DATA.prepared || {})[String(id)] || null; }
 function byId(id) { return companies().find(c => String(c.id) === String(id)) || null; }
 function initial(name) { const t = String(name || '?').trim(); return t ? t[0].toUpperCase() : '?'; }
 function avColor(id) { return AVC[Math.abs(Number(id) || 0) % AVC.length]; }
 function avHtml(c, cls) { return '<div class="' + (cls || 'av') + '" style="background:' + avColor(c.id) + '">' + esc(initial(c.name)) + '</div>'; }
+
+/* новые сущности данных */
+function requestsList() { return Array.isArray(DATA.requests) ? DATA.requests : []; }
+function fin() { return (DATA.finance && typeof DATA.finance === 'object') ? DATA.finance : {}; }
+function paymentsList() { return Array.isArray(fin().payments) ? fin().payments : []; }
+function callsList() { return Array.isArray(DATA.calls) ? DATA.calls : []; }
+function cheats() { return Array.isArray(DATA.cheatsheet) ? DATA.cheatsheet : []; }
+function newReqCount() { return requestsList().filter(r => r.status === 'Новая').length; }
+function unpaidPayments() { return paymentsList().filter(p => !p.paid); }
+function dueCos(kind) { return companies().filter(c => c.pay_due === kind); }
+function moneyAlerts() { return unpaidPayments().length + dueCos('overdue').length + dueCos('soon').length; }
 
 let toastTimer = null;
 function toast(msg) {
@@ -460,51 +740,126 @@ function reloadData(silent) {
     .then(d => { setData(d, true); if (!silent) toast('Данные обновлены'); return true; })
     .catch(() => { if (!silent) toast('Не удалось обновить данные'); return false; });
 }
-function refreshData(manual) { hap('light'); reloadData(!manual).then(ok => { if (manual && ok) { hap('ok'); } }); }
+function refreshData(manual) { hap('light'); reloadData(!manual).then(ok => { if (manual && ok) { hap('ok'); toast('Данные обновлены'); } }); }
 
 /* ---------- tabs ---------- */
 function switchTab(name) {
   if (!TITLES[name]) name = 'today';
   TAB = name; storeSet('tab', name);
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + name));
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  const bar = BAR[name] || name;
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === bar));
   $('h1').textContent = TITLES[name];
   window.scrollTo(0, 0);
   hap('select');
+  renderTab(name);
+}
+function renderTab(name) {
   if (name === 'today') renderToday();
-  if (name === 'companies') renderCompanies();
-  if (name === 'demo') renderDemo();
-  if (name === 'contact') renderContact();
+  else if (name === 'companies') renderCompanies();
+  else if (name === 'requests') renderRequests();
+  else if (name === 'money') renderMoney();
+  else if (name === 'demo') renderDemo();
+  else if (name === 'cheat') renderCheat();
+  else if (name === 'calls') renderCalls();
+  else if (name === 'analytics') renderAnalytics();
+  else if (name === 'calc') calcLoss();
+  else if (name === 'contact') renderContact();
+  else if (name === 'more') renderMore();
+  renderBadges();
+}
+function renderBadges() {
+  const rb = $('bdgReq'), mb = $('bdgMoney');
+  const n = newReqCount(); rb.textContent = n > 99 ? '99+' : String(n); rb.style.display = n > 0 ? '' : 'none';
+  const m = moneyAlerts(); mb.textContent = m > 99 ? '99+' : String(m); mb.style.display = m > 0 ? '' : 'none';
 }
 
 /* ---------- Сегодня ---------- */
 function renderToday() {
-  const cs = companies(), pr = DATA.prepared || {}, sm = DATA.summary || {};
+  const cs = companies(), pr = DATA.prepared || {};
   const total = cs.length;
   const prepared = Object.keys(pr).length;
   const sent = Object.values(pr).filter(v => v && v.tg_sent_at).length;
-  $('heroBig').innerHTML = prepared + ' <small>из ' + total + ' компаний</small>';
-  $('heroBar').style.width = (total ? Math.round(prepared * 100 / total) : 0) + '%';
-  $('heroSent').textContent = sent;
-  $('heroUpd').textContent = 'обновлено ' + shortDate(DATA.generated_at || '');
+  $('ringBig').textContent = prepared;
+  $('ringSmall').textContent = '/' + total;
+  const ratio = total ? Math.min(1, prepared / total) : 0;
+  $('ringBar').style.strokeDashoffset = String(207.3 * (1 - ratio));
+  $('heroTitle').textContent = total === 0 ? 'Пока нет компаний'
+    : (prepared === total ? 'Все ' + total + ' ' + plural(total, 'компания', 'компании', 'компаний') + ' с демо и текстами'
+      : 'Демо готово у ' + prepared + ' из ' + total + ' компаний');
+  $('heroSub').textContent = 'Отправлено в Telegram: ' + sent + ' · обновлено ' + shortDate(DATA.generated_at || '');
+  const unsent = prepared - sent, pill = $('heroPill');
+  if (unsent > 0) { pill.className = 'hpill warn'; pill.textContent = '▲ ' + unsent + ' ' + plural(unsent, 'ждёт', 'ждут', 'ждут') + ' отправки'; pill.style.display = ''; }
+  else if (prepared > 0) { pill.className = 'hpill'; pill.textContent = '✓ всё отправлено'; pill.style.display = ''; }
+  else pill.style.display = 'none';
   $('kTotal').textContent = total;
-  $('kSent').textContent = sent;
-  $('kMrr').textContent = money(sm.mrr || 0);
-  $('qaDemoSub').textContent = prepared ? (prepared + ' готовых сообщений владельцу') : 'демо ещё не готовы';
+  $('kNewReq').textContent = newReqCount();
+  $('kDue').textContent = money(fin().unpaid_total || 0);
+  $('qaDemoSub').textContent = prepared ? (prepared + ' ' + plural(prepared, 'готовое сообщение', 'готовых сообщения', 'готовых сообщений') + ' владельцу') : 'демо ещё не готовы';
+  renderTasks(); renderFunnel(); renderHint();
+}
+function todayTasks() {
+  const out = [];
+  dueCos('overdue').slice(0, 2).forEach(c => out.push({
+    svg: SVG_RUB, g: 'linear-gradient(135deg,#f59e0b,#fcd34d)', title: 'Платёж: ' + c.name,
+    sub: money(c.monthly_amount || 0) + ' · ' + fmtDay(c.next_payment) + ' · просрочено',
+    badge: ['просрочено', 'red'], go: 'openCo(' + Number(c.id) + ')' }));
+  requestsList().filter(r => r.status === 'Новая').slice(0, 3).forEach(r => out.push({
+    svg: SVG_BELL, g: 'linear-gradient(135deg,#ec4899,#f9a8d4)', title: 'Заявка №' + r.id + ': ' + (r.company_name || '—'),
+    sub: [r.service, fmtWhen(r.desired_datetime), r.name].filter(Boolean).join(' · ') || 'заявка из демо-стенда',
+    badge: ['новая', 'red'], go: "switchTab('requests')" }));
+  dueCos('soon').slice(0, 2).forEach(c => {
+    const d = daysTo(c.next_payment);
+    out.push({
+      svg: SVG_RUB, g: 'linear-gradient(135deg,#f59e0b,#fcd34d)', title: 'Платёж: ' + c.name,
+      sub: money(c.monthly_amount || 0) + ' · ' + fmtDay(c.next_payment) + ' · ' + (d === 0 ? 'сегодня' : 'через ' + d + ' ' + plural(d, 'день', 'дня', 'дней')),
+      badge: [d === 0 ? 'сегодня' : 'скоро', 'amber'], go: 'openCo(' + Number(c.id) + ')' });
+  });
+  companies().filter(c => IN_WORK.indexOf(c.status) >= 0 && isStale(c.last_contact, 7)).slice(0, 2).forEach(c => out.push({
+    svg: SVG_PHONE, g: 'linear-gradient(135deg,#1b6dff,#38bdf8)', title: 'Позвонить: ' + c.name,
+    sub: (c.status || '') + ' · ' + (c.last_contact ? 'последний контакт ' + fmtDay(c.last_contact) : 'ещё не звонили'),
+    badge: ['дозвон', 'blue'], go: 'openCo(' + Number(c.id) + ')' }));
+  return out;
+}
+function isStale(s, days) {
+  const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return true;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return (Date.now() - d.getTime()) > days * 86400000;
+}
+function renderTasks() {
+  const list = todayTasks().slice(0, 6);
+  if (!list.length) {
+    $('tasks').innerHTML = '<div class="r" style="cursor:default"><div class="ic" style="background:var(--ok-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" style="color:var(--ok)"><path d="M20 6 9 17l-5-5"/></svg></div><div class="tx"><div class="tt">На сегодня дел нет</div><div class="st">новые заявки, платежи и дозвоны появятся здесь</div></div></div>';
+    return;
+  }
+  $('tasks').innerHTML = list.map(t =>
+    '<div class="r" onclick="' + t.go + '"><div class="ic" style="background:' + t.g + '">' + t.svg + '</div>' +
+    '<div class="tx"><div class="tt f"><span class="ttx">' + esc(t.title) + '</span><span class="badge ' + t.badge[1] + '">' + esc(t.badge[0]) + '</span></div>' +
+    '<div class="st">' + esc(t.sub) + '</div></div><div class="chev">›</div></div>').join('');
+}
+function funnelHtml() {
+  const cs = companies(), sm = DATA.summary || {}, total = cs.length;
   const st = (sm.statuses && typeof sm.statuses === 'object') ? sm.statuses : {};
   const names = STATUSES.filter(s => st[s]);
   Object.keys(st).forEach(k => { if (!STATUSES.includes(k) && st[k]) names.push(k); });
-  if (!names.length) $('funnel').innerHTML = '<div class="funrow"><span class="muted">Пока нет компаний — добавь первую</span></div>';
-  else $('funnel').innerHTML = names.map(n => {
+  if (!names.length) return '<div class="funrow"><span class="muted">Пока нет компаний — добавь первую</span></div>';
+  return names.map(n => {
     const v = st[n] || 0, w = total ? Math.round(v * 100 / total) : 0;
     return '<div class="funrow"><span class="fn">' + esc(n) + '</span><span class="funbar"><i style="width:' + w + '%"></i></span><span class="fv">' + v + '</span></div>';
   }).join('');
-  const unsent = prepared - sent;
-  $('hintCard').innerHTML = total === 0
-    ? '<b>Начни с добавления компании.</b> Нажми «Добавить компанию» выше.'
-    : (unsent > 0
-      ? '<b>Что дальше:</b> ' + unsent + ' готовых демо ещё не отправлены тебе в Telegram — открой «Демо и тексты» и нажми «Отправить в бот».'
-      : '<b>Что дальше:</b> открой компанию, скопируй короткое сообщение и напиши владельцу — или отправь демо себе в бот одной кнопкой.');
+}
+function renderFunnel() { $('funnel').innerHTML = funnelHtml(); }
+function renderHint() {
+  const total = companies().length, pr = DATA.prepared || {};
+  const prepared = Object.keys(pr).length, sent = Object.values(pr).filter(v => v && v.tg_sent_at).length;
+  const nr = newReqCount();
+  let h;
+  if (!total) h = '<b>Начни с добавления компании.</b> Нажми «Добавить компанию» выше.';
+  else if (nr > 0) h = '<b>Что дальше:</b> ' + nr + ' ' + plural(nr, 'новая заявка ждёт', 'новые заявки ждут', 'новых заявок ждут') + ' ответа — открой «Заявки» и позвони клиенту.';
+  else if (prepared - sent > 0) h = '<b>Что дальше:</b> ' + (prepared - sent) + ' ' + plural(prepared - sent, 'готовое демо ещё не отправлено', 'готовых демо ещё не отправлены', 'готовых демо ещё не отправлены') + ' в Telegram — открой «Демо и тексты» и нажми «Отправить в бот».';
+  else h = '<b>Что дальше:</b> открой компанию, скопируй короткое сообщение и напиши владельцу — или отправь демо себе в бот одной кнопкой.';
+  $('hintCard').innerHTML = h;
 }
 
 /* ---------- Компании ---------- */
@@ -522,7 +877,6 @@ function renderChips() {
 }
 function setFilter(k) { coFilter = k; storeSet('cofilter', k); hap('select'); renderCompanies(); }
 function onSearch() { coQuery = ($('coSearch').value || '').trim().toLowerCase(); renderCompanyList(); }
-let searchTimer = null;
 function renderCompanies() { renderChips(); renderCompanyList(); }
 function renderCompanyList() {
   const pr = DATA.prepared || {};
@@ -554,7 +908,12 @@ function resetFilter() { coFilter = 'all'; coQuery = ''; $('coSearch').value = '
 /* ---------- шторка компании ---------- */
 function showBack() { try { if (tg && tg.BackButton) { tg.BackButton.show(); tg.BackButton.onClick(onBackBtn); } } catch (e) {} }
 function hideBack() { try { if (tg && tg.BackButton) tg.BackButton.hide(); } catch (e) {} }
-function onBackBtn() { if (modal === 'co') closeCo(); else if (modal === 'add') closeAdd(); }
+function onBackBtn() {
+  if (modal === 'co') closeCo();
+  else if (modal === 'add') closeAdd();
+  else if (modal === 'pay') closePay();
+  else if (modal === 'call') closeCall();
+}
 function openCo(id) {
   const c = byId(id); if (!c) return;
   coId = id; coSeg = 'short'; modal = 'co'; hap('light');
@@ -570,7 +929,6 @@ function renderCoSheet() {
   $('csSub').textContent = [c.status || '', c.source || ''].filter(Boolean).join(' · ') || 'компания из Панели';
   const phs = String(c.phone || '').split(/[,;]/).map(x => x.trim()).filter(Boolean);
   let h = '';
-  // телефон и действия
   h += '<div class="card">';
   if (phs.length) {
     h += '<div class="phone-l">' + esc(phs.join(', ')) + '</div>';
@@ -581,11 +939,9 @@ function renderCoSheet() {
   if (c.address) h += '<div class="kv" style="margin-top:8px">Адрес: <b>' + esc(c.address) + '</b></div>';
   if (c.hours) h += '<div class="kv">Часы: <b>' + esc(c.hours) + '</b></div>';
   h += '</div>';
-  // статус
   h += '<div class="sec">Статус компании</div><div class="card"><div class="stchips">' +
        STATUSES.map(s => '<div class="chip' + (s === c.status ? ' on' : '') + '" onclick="setStatus(\'' + esc(s).replace(/'/g, "\\'") + '\')">' + esc(s) + '</div>').join('') +
        '</div></div>';
-  // демо и текст
   h += '<div class="sec">Текст для владельца</div>';
   if (p) {
     const seg = '<div class="seg"><b class="' + (coSeg === 'short' ? 'on' : '') + '" onclick="coSetSeg(\'short\')">Короткое</b><b class="' + (coSeg === 'long' ? 'on' : '') + '" onclick="coSetSeg(\'long\')">Подробное</b></div>';
@@ -594,7 +950,7 @@ function renderCoSheet() {
       '<div class="btns"><button class="btn sec" onclick="csCopy()">Копировать</button>' +
       '<button class="btn acc" onclick="csSend()">Отправить в бот</button></div>' +
       '<div class="btns"><button class="btn ghost" onclick="csShare()">Поделиться</button></div>';
-    if (p.tg_sent_at) h += '<div class="banner"><div class="ic" style="background:rgba(127,220,160,.25)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></div><div><b>Уже отправлено в Telegram</b><span class="sub">' + esc(p.tg_sent_at) + ' · файл + два текста + контакт</span></div></div>';
+    if (p.tg_sent_at) h += '<div class="banner"><div class="ic" style="background:rgba(127,220,160,.25)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" style="color:var(--ok)"><path d="M20 6 9 17l-5-5"/></svg></div><div><b>Уже отправлено в Telegram</b><span class="sub">' + esc(p.tg_sent_at) + ' · файл + два текста + контакт</span></div></div>';
     else h += '<div class="banner" style="background:var(--warn-bg); color:var(--warn)"><div><b>Ещё не отправлялось в бот</b></div></div>';
     if (p.request) h += '<div class="sec">Заявка из демо</div><div class="card kv"><b>' + esc(p.request.service || '—') + '</b> · ' + esc(p.request.when || '—') + '<br>' + esc(p.request.name || '—') + ' · ' + esc(p.request.phone || '—') + '</div>';
   } else {
@@ -616,6 +972,210 @@ function setStatus(s) {
   renderCoSheet(); renderAll(true);
 }
 
+/* ---------- Заявки ---------- */
+function reqCounts() {
+  const rs = requestsList();
+  return {
+    new: rs.filter(r => r.status === 'Новая').length,
+    work: rs.filter(r => r.status === 'Требуется человек' || r.status === 'Подтверждена').length,
+    all: rs.length
+  };
+}
+function setReqFilter(k) { reqFilter = k; hap('select'); renderRequests(); }
+function reqStatusCls(s) { return s === 'Новая' ? 'red' : (s === 'Требуется человек' ? 'amber' : (s === 'Подтверждена' ? 'ok' : 'gray')); }
+function renderRequests() {
+  const n = reqCounts();
+  const defs = [['new', 'Новые'], ['work', 'В работе'], ['all', 'Все']];
+  $('reqChips').innerHTML = defs.map(([k, t]) =>
+    '<div class="chip' + (reqFilter === k ? ' on' : '') + '" onclick="setReqFilter(\'' + k + '\')">' + t + ' ' + n[k] + '</div>').join('');
+  const list = requestsList().filter(r => {
+    if (reqFilter === 'new') return r.status === 'Новая';
+    if (reqFilter === 'work') return r.status === 'Требуется человек' || r.status === 'Подтверждена';
+    return true;
+  });
+  if (!list.length) {
+    $('reqList').innerHTML = '<div class="empty">' + (requestsList().length ? 'В этом фильтре заявок нет' : 'Заявок пока нет.<br>Они появятся здесь, когда AI-администратор запишет клиента на демо-стенде.') + '</div>';
+    return;
+  }
+  $('reqList').innerHTML = list.map(r => {
+    const sub = [r.service || 'Услуга не указана', fmtWhen(r.desired_datetime) || 'время не выбрано'].join(' · ');
+    let h = '<div class="rc" id="req' + r.id + '"><div class="rc-top">' +
+      '<div class="sq" style="background:' + avColor(r.company_id || r.id) + '">' + esc(initial(r.company_name || '?')) + '</div>' +
+      '<div style="flex:1;min-width:0"><div class="nm"><span class="ttx">' + esc(r.company_name || 'Компания') + '</span><span class="badge ' + reqStatusCls(r.status) + '">' + esc(r.status) + '</span></div>' +
+      '<div class="ln">' + esc(sub) + '</div></div></div>';
+    h += '<div class="info"><b>' + esc(r.name || 'Клиент') + '</b><span>' + esc(r.phone || '—') + '</span></div>';
+    if (r.phone) h += '<div class="acts"><a class="act a-call" href="' + telHref(r.phone) + '" onclick="hap(\'light\')">' + SVG_PHONE_S + 'Позвонить</a>' +
+      '<a class="act a-wa" href="' + waHref(r.phone) + '" target="_blank" rel="noopener" onclick="hap(\'light\')">' + SVG_WA_S + 'WhatsApp</a>' +
+      (r.company_id && byId(r.company_id) ? '<button class="act a-ghost" onclick="openCo(' + Number(r.company_id) + ')">Карточка</button>' : '') + '</div>';
+    h += '<div class="stchips">' + REQ_STATUSES.map(s => '<div class="chip' + (s === r.status ? ' on' : '') + '" onclick="setReqStatus(' + r.id + ',\'' + s + '\')">' + esc(s) + '</div>').join('') + '</div>';
+    h += '<div class="rc-date">Заявка №' + r.id + ' · ' + esc(fmtWhen(r.created_at)) + '</div></div>';
+    return h;
+  }).join('');
+}
+function setReqStatus(id, s) {
+  const r = requestsList().find(x => String(x.id) === String(id)); if (!r) return;
+  if (r.status === s) { hap('light'); return; }
+  if (!sendAction({ action: 'set_request_status', request_id: Number(id), status: s })) return;
+  r.status = s; toast('Заявка №' + id + ': ' + s);
+  renderRequests(); renderBadges();
+  if (TAB === 'today') renderToday();
+}
+
+/* ---------- Деньги ---------- */
+function recalcFinance() {
+  const f = fin(), ps = paymentsList();
+  f.paid_total = ps.filter(p => p.paid).reduce((s, p) => s + Number(p.amount || 0), 0);
+  f.unpaid_total = ps.filter(p => !p.paid).reduce((s, p) => s + Number(p.amount || 0), 0);
+  DATA.finance = f;
+}
+function renderMoney() {
+  const f = fin(), ps = paymentsList();
+  $('moneyBig').textContent = money(f.unpaid_total || 0);
+  $('moneySub').textContent = 'MRR ' + money(f.mrr || 0) + ' · клиентов ' + (f.clients || 0) + ' · оплачено ' + money(f.paid_total || 0);
+  if (!ps.length) {
+    $('payList').innerHTML = '<div class="card"><div class="kv">Платежей пока нет. Добавь платёж — он появится здесь и в «Панели» приложения: подключение 29 900 ₽, абонентка 19 900 ₽ или другая сумма.</div>' +
+      '<div class="btns"><button class="btn acc" onclick="openPay()">＋ Добавить платёж</button></div></div>';
+    return;
+  }
+  $('payList').innerHTML = ps.map(p => {
+    const paid = !!p.paid;
+    let c = '<div class="pay"><div class="top"><div class="sq" style="width:34px;height:34px;flex:0 0 34px;border-radius:11px;font-size:13px;background:' + avColor(p.company_id || p.id) + '">' + esc(initial(p.company_name || '?')) + '</div>' +
+      '<div style="flex:1;min-width:0"><div class="nm"><span class="ttx">' + esc(p.company_name || '—') + '</span></div>' +
+      '<div class="due' + (paid ? '' : ' amber') + '">' + esc(p.pay_type || 'Платёж') + ' · ' + esc(fmtDay(p.pay_date)) + ' · ' + (paid ? 'оплачено ✓' : 'ожидает оплаты') + '</div></div>' +
+      '<div class="amt">' + money(p.amount) + '</div></div>';
+    if (p.comment) c += '<div class="pcom">' + esc(p.comment) + '</div>';
+    if (!paid) c += '<div class="row2"><button class="pill-btn p-acc" onclick="payPaid(' + p.id + ')">Отметить оплату</button>' +
+      (byId(p.company_id) ? '<button class="pill-btn p-sec" onclick="openCo(' + Number(p.company_id) + ')">Компания</button>' : '') + '</div>';
+    return c + '</div>';
+  }).join('');
+}
+function payPaid(id) {
+  const p = paymentsList().find(x => String(x.id) === String(id)); if (!p || p.paid) return;
+  if (!sendAction({ action: 'set_payment_paid', payment_id: Number(id), paid: true })) return;
+  p.paid = 1; recalcFinance(); hap('ok'); toast('Оплата отмечена — бот подтвердит');
+  renderMoney(); renderBadges(); if (TAB === 'today') renderToday();
+}
+function openPay() {
+  const cs = companies();
+  if (!cs.length) { toast('Сначала добавь компанию'); hap('warn'); return; }
+  modal = 'pay'; hap('light');
+  $('pCompany').innerHTML = cs.map(c => '<option value="' + c.id + '">' + esc(c.name) + '</option>').join('');
+  $('pType').innerHTML = PAY_TYPES.map(t => '<option>' + t[0] + '</option>').join('');
+  $('pType').value = PAY_TYPES[0][0];
+  $('pPaid').checked = false; $('pComment').value = '';
+  $('pAmount').value = PAY_TYPES[0][1];
+  $('sheetPayBg').classList.add('on'); document.body.style.overflow = 'hidden'; showBack();
+}
+function closePay() { modal = null; $('sheetPayBg').classList.remove('on'); document.body.style.overflow = ''; hideBack(); }
+function syncPayAmount(reset) {
+  const t = PAY_TYPES.find(x => x[0] === $('pType').value) || PAY_TYPES[2];
+  if (t[1]) $('pAmount').value = t[1];
+  else if (reset) $('pAmount').value = '';
+  else $('pAmount').value = '';
+}
+function submitPay() {
+  const cid = Number($('pCompany').value || 0);
+  if (!cid) { toast('Сначала добавь компанию'); hap('warn'); return; }
+  const pay_type = $('pType').value || 'Другое';
+  const amount = Number(String($('pAmount').value || '').replace(',', '.')) || 0;
+  const payload = { action: 'add_payment', company_id: cid, pay_type: pay_type, amount: amount, paid: !!$('pPaid').checked, comment: ($('pComment').value || '').trim() };
+  if (!sendAction(payload)) return;
+  toast('Платёж отправлен боту — появится через пару секунд');
+  closePay(); setTimeout(() => reloadData(true), 3500);
+}
+
+/* ---------- Калькулятор потерь ---------- */
+function calcLoss() {
+  const num = id => { const v = parseFloat(String($(id).value || '').replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; };
+  const check = num('cCheck'), missed = num('cMissed'), pct = num('cPct'), cost = num('cCost');
+  const month = check * missed * 4 * (pct / 100), year = month * 12;
+  const need = (check > 0 && cost > 0) ? Math.ceil(cost / check) : 0;
+  const missedMonth = Math.round(missed * 4);
+  $('cMonth').textContent = money(month);
+  $('cYear').textContent = 'Потери в год: ' + money(year) + ' · пропущенных в месяц: ' + missedMonth;
+  $('cVerdict').textContent = need
+    ? ('Окупается, если вернуть ' + need + ' ' + plural(need, 'заявку', 'заявки', 'заявок') + ' из ' + missedMonth + ' пропущенных в месяц (обслуживание ' + money(cost) + '/мес)')
+    : 'Заполни поля — покажу окупаемость';
+}
+
+/* ---------- Тайные звонки ---------- */
+function renderCalls() {
+  const cl = callsList();
+  if (!cl.length) {
+    $('callsList').innerHTML = '<div class="empty">Звонков пока нет.<br>Запиши первый — он попадёт в журнал и в аудит связи.</div>';
+    return;
+  }
+  $('callsList').innerHTML = cl.map(c => {
+    const reached = !!c.reached;
+    return '<div class="rc"><div class="rc-top"><div class="sq" style="background:' + avColor(c.company_id || c.id) + '">' + esc(initial(c.company_name || '?')) + '</div>' +
+      '<div style="flex:1;min-width:0"><div class="nm"><span class="ttx">' + esc(c.company_name || '—') + '</span><span class="badge ' + (reached ? 'ok' : 'gray') + '">' + (reached ? 'дозвонились' : 'не дозвонились') + '</span></div>' +
+      '<div class="ln">' + esc(fmtWhen(c.called_at)) + (c.weekday ? ' · ' + esc(c.weekday) : '') + (reached ? ' · ждал ' + Number(c.wait_seconds || 0) + ' сек' : '') + '</div></div></div>' +
+      '<div class="info"><span>Запись: <b>' + esc(c.booked || '—') + '</b></span>' + (c.who_answered ? '<span>Ответил: ' + esc(c.who_answered) + '</span>' : '') + '</div>' +
+      (c.comment ? '<div class="pcom">' + esc(c.comment) + '</div>' : '') + '</div>';
+  }).join('');
+}
+function openCall() {
+  const cs = companies();
+  if (!cs.length) { toast('Сначала добавь компанию'); hap('warn'); return; }
+  modal = 'call'; hap('light');
+  $('cCompany').innerHTML = cs.map(c => '<option value="' + c.id + '">' + esc(c.name) + '</option>').join('');
+  $('cReached').checked = true; $('cWait').value = ''; $('cWho').value = ''; $('cComment').value = '';
+  $('cBooked').innerHTML = BOOKED.map(b => '<option>' + b + '</option>').join(''); $('cBooked').value = 'нет';
+  $('sheetCallBg').classList.add('on'); document.body.style.overflow = 'hidden'; showBack();
+}
+function closeCall() { modal = null; $('sheetCallBg').classList.remove('on'); document.body.style.overflow = ''; hideBack(); }
+function submitCall() {
+  const cid = Number($('cCompany').value || 0);
+  if (!cid) { toast('Сначала добавь компанию'); hap('warn'); return; }
+  const payload = {
+    action: 'add_secret_call', company_id: cid, reached: !!$('cReached').checked,
+    wait_seconds: Math.max(0, parseInt($('cWait').value || '0', 10) || 0),
+    booked: $('cBooked').value || 'не дошло', who_answered: ($('cWho').value || '').trim(), comment: ($('cComment').value || '').trim()
+  };
+  if (!sendAction(payload)) return;
+  toast('Звонок отправлен боту — появится в журнале');
+  closeCall(); setTimeout(() => reloadData(true), 3500);
+}
+
+/* ---------- Шпаргалка ---------- */
+function renderCheat() {
+  const cs = cheats();
+  if (!cs.length) { $('cheatList').innerHTML = '<div class="empty">Шпаргалка пуста</div>'; return; }
+  $('cheatList').innerHTML = cs.map((c, i) =>
+    '<div class="card cc"><div class="cc-h"><div class="cc-t">' + esc(c.title) + '</div><button class="cc-btn" onclick="copyCheat(' + i + ')">Копировать</button></div>' +
+    '<div class="cc-x">' + esc(c.text) + '</div></div>').join('');
+}
+function copyCheat(i) { const c = cheats()[i]; if (c) copyText(c.text || ''); }
+
+/* ---------- Аналитика ---------- */
+function renderAnalytics() {
+  const cs = companies(), sm = DATA.summary || {}, pr = DATA.prepared || {}, rs = requestsList();
+  const total = cs.length, inWork = sm.in_work || 0, clients = sm.clients || 0, mrr = sm.mrr || 0;
+  const conv = total ? (clients * 100 / total) : 0;
+  const prepared = Object.keys(pr).length, sent = Object.values(pr).filter(v => v && v.tg_sent_at).length;
+  const reqNew = rs.filter(r => r.status === 'Новая').length, reqOk = rs.filter(r => r.status === 'Подтверждена').length;
+  let h = '<div class="kpis wrap">' +
+    '<div class="kpi"><div class="n">' + total + '</div><div class="t">Компаний в базе</div></div>' +
+    '<div class="kpi"><div class="n">' + inWork + '</div><div class="t">В работе</div></div>' +
+    '<div class="kpi"><div class="n">' + clients + '</div><div class="t">Клиентов</div></div>' +
+    '<div class="kpi"><div class="n">' + conv.toFixed(1) + '%</div><div class="t">Конверсия</div></div>' +
+    '<div class="kpi"><div class="n">' + esc(money(mrr)) + '</div><div class="t">MRR</div></div>' +
+    '<div class="kpi"><div class="n">' + sent + ' / ' + prepared + '</div><div class="t">Демо отправлено</div></div>' +
+    '</div>';
+  h += '<div class="sec">Заявки из демо</div><div class="group"><div class="r" style="cursor:default">' +
+    '<div class="tx"><div class="tt">Всего заявок: ' + rs.length + '</div><div class="st">новых ' + reqNew + ' · подтверждено ' + reqOk + '</div></div>' +
+    '<button class="addbtn" onclick="switchTab(\'requests\')">Открыть</button></div></div>';
+  h += '<div class="sec">Воронка по статусам</div><div class="group">' + funnelHtml() + '</div>';
+  $('anBody').innerHTML = h;
+}
+
+/* ---------- Ещё ---------- */
+function renderMore() {
+  const pr = DATA.prepared || {}, prepared = Object.keys(pr).length;
+  $('moreDemoSub').textContent = prepared ? (prepared + ' ' + plural(prepared, 'готовое сообщение', 'готовых сообщения', 'готовых сообщений') + ' владельцу') : 'короткое и подробное сообщение владельцу';
+  $('moreUpd').textContent = 'обновлено ' + (DATA.generated_at || '—');
+}
+
 /* ---------- шторка «Добавить» ---------- */
 function openAdd() { modal = 'add'; hap('light'); $('sheetAddBg').classList.add('on'); document.body.style.overflow = 'hidden'; showBack(); try { $('fName').focus(); } catch (e) {} }
 function closeAdd() { modal = null; $('sheetAddBg').classList.remove('on'); document.body.style.overflow = ''; hideBack(); }
@@ -626,7 +1186,7 @@ function submitAdd() {
   if (!sendAction({ action: 'add_company', name: name, phone: ($('fPhone').value || '').trim(), address: ($('fAddr').value || '').trim(), hours: ($('fHours').value || '').trim(), note: ($('fNote').value || '').trim() })) return;
   ['fName', 'fPhone', 'fAddr', 'fHours', 'fNote'].forEach(id => { $(id).value = ''; });
   toast('Отправлено боту — компания появится в списке');
-  closeAdd();
+  closeAdd(); setTimeout(() => reloadData(true), 3500);
 }
 function submitBulk() {
   const raw = ($('fBulk').value || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
@@ -641,7 +1201,7 @@ function submitBulk() {
   if (!sendAction(payload)) return;
   $('fBulk').value = '';
   toast('Отправлено боту: ' + items.length + ' компаний');
-  closeAdd();
+  closeAdd(); setTimeout(() => reloadData(true), 3500);
 }
 
 /* ---------- Демо и текст ---------- */
@@ -671,7 +1231,7 @@ function renderDemoBody() {
     '<div class="btns"><button class="btn sec" onclick="demoCopy()">Копировать</button><button class="btn acc" onclick="demoSend()">Отправить в бот</button></div>' +
     '<div class="btns"><button class="btn ghost" onclick="demoShare()">Поделиться</button></div>';
   let a = '';
-  if (p && p.tg_sent_at) a += '<div class="banner"><div class="ic" style="background:rgba(127,220,160,.25)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></div><div><b>Уже отправлено в Telegram</b><span class="sub">' + esc(p.tg_sent_at) + ' · файл + два текста + контакт</span></div></div>';
+  if (p && p.tg_sent_at) a += '<div class="banner"><div class="ic" style="background:rgba(127,220,160,.25)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" style="color:var(--ok)"><path d="M20 6 9 17l-5-5"/></svg></div><div><b>Уже отправлено в Telegram</b><span class="sub">' + esc(p.tg_sent_at) + ' · файл + два текста + контакт</span></div></div>';
   else a += '<div class="banner" style="background:var(--warn-bg); color:var(--warn)"><div><b>Ещё не отправлялось в бот</b><span class="sub" style="color:var(--hint)">нажми «Отправить в бот»</span></div></div>';
   if (p && p.request) a += '<div class="sec">Заявка из демо</div><div class="card kv"><b>' + esc(p.request.service || '—') + '</b> · ' + esc(p.request.when || '—') + '<br>' + esc(p.request.name || '—') + ' · ' + esc(p.request.phone || '—') + '</div>';
   if (c && c.phone) a += '<div class="btns"><a class="btn sec" style="text-decoration:none" href="' + telHref(c.phone) + '" onclick="hap(\'light\')">Позвонить владельцу</a><a class="btn sec" style="text-decoration:none" href="' + waHref(c.phone) + '" target="_blank" rel="noopener" onclick="hap(\'light\')">WhatsApp</a></div>';
@@ -691,12 +1251,16 @@ function renderContact() {
   const steps = [
     ['chat', 'Отправить демо в бот', 'Открой компанию → «Отправить в бот»: придёт файл-расшифровка и два текста'],
     ['copy', 'Скопировать текст', 'Короткое — для WhatsApp/Telegram, подробное — если нужен развёрнутый текст'],
+    ['bell', 'Заявки из демо', 'AI записал клиента — заявка сразу во вкладке «Заявки». Позвони и отметь статус'],
+    ['rub', 'Платежи', 'Вкладка «Деньги»: добавь платёж (подключение / абонентка) и отмечай оплату одной кнопкой'],
     ['plus', 'Добавить компанию', 'Вкладка «Компании» → «+ Добавить»: вручную или списком'],
-    ['list', 'Следить за воронкой', '«Сегодня» показывает: сколько демо готово, отправлено и статусы компаний'],
   ];
-  const cols = { chat: 'var(--accent-soft)', copy: 'var(--ok-bg)', plus: 'var(--seg)', list: 'var(--seg)' };
-  $('howto').innerHTML = steps.map(s => '<div class="r" style="cursor:default"><div class="ic" style="background:' + cols[s[0]] + '"></div><div class="tx"><div class="tt">' + s[1] + '</div><div class="st" style="white-space:normal">' + esc(s[2]) + '</div></div></div>').join('');
-  $('ctFoot').innerHTML = 'AI-Ресепшн · мини-апп · данные из рабочей базы<br>обновлено ' + esc(DATA.generated_at || '—') + ' · ' + esc(location.host || 'файл');
+  const ico = {
+    chat: ['linear-gradient(135deg,#7c5cff,#b39bff)', SVG_CHAT], copy: ['linear-gradient(135deg,#16a34a,#6ee7a0)', SVG_COPY],
+    bell: ['linear-gradient(135deg,#ec4899,#f9a8d4)', SVG_BELL], rub: ['linear-gradient(135deg,#f59e0b,#fcd34d)', SVG_RUB], plus: ['linear-gradient(135deg,#1b6dff,#57c8ff)', SVG_PLUS]
+  };
+  $('howto').innerHTML = steps.map(s => '<div class="r" style="cursor:default"><div class="ic" style="background:' + ico[s[0]][0] + '">' + ico[s[0]][1] + '</div><div class="tx"><div class="tt">' + s[1] + '</div><div class="st" style="white-space:normal">' + esc(s[2]) + '</div></div></div>').join('');
+  $('ctFoot').innerHTML = 'AI-Ресепшн · мини-апп v3 · данные из рабочей базы<br>обновлено ' + esc(DATA.generated_at || '—') + ' · ' + esc(location.host || 'файл');
 }
 
 /* ---------- onboarding ---------- */
@@ -709,10 +1273,7 @@ function closeOnb() { $('onb').classList.remove('on'); storeSet('onb1', '1'); ha
 
 /* ---------- render all ---------- */
 function renderAll(silent) {
-  if (TAB === 'today') renderToday();
-  if (TAB === 'companies') renderCompanies();
-  if (TAB === 'demo') renderDemo();
-  if (TAB === 'contact') renderContact();
+  renderTab(TAB);
   if (modal === 'co') renderCoSheet();
 }
 
@@ -726,7 +1287,6 @@ function renderAll(silent) {
   coFilter = storeGet('cofilter', 'all'); if (['all', 'ready', 'unsent', 'nodemo'].indexOf(coFilter) < 0) coFilter = 'all';
   switchTab(TAB);
   maybeOnb();
-  // первичная загрузка свежих данных и автообновление
   reloadData(true);
   setInterval(() => { if (document.visibilityState !== 'hidden' && !modal) reloadData(true); }, 8000);
   try { if (tg && tg.onEvent) tg.onEvent('activated', () => { reloadData(true); }); } catch (e) {}
